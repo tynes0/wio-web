@@ -35,6 +35,7 @@ for (const doc of docsCatalog) {
 }
 
 for (const requiredId of [
+  'release-notes-0-20-7',
   'release-notes-0-20-6',
   'release-notes-0-20-5',
   'release-notes-0-20-4',
