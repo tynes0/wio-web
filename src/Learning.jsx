@@ -1,3 +1,5 @@
+import { Localize } from './Locale.jsx'
+import { useLocale } from './Locale.jsx'
 import { useState } from 'react'
 import { documentedWioVersion, repoUrl } from './docsCatalog.js'
 import { examples, categories, project, fieldProjects } from './examples.js'
@@ -10,7 +12,7 @@ export function Home({ release }) {
   const [index, setIndex] = useState(0)
   const current = showcase[index]
   return (
-    <>
+    <Localize><>
       <section className="hero section">
         <div className="hero-top">
           <span className="eyebrow">The Wio programming language</span>
@@ -204,7 +206,7 @@ export function Home({ release }) {
           <Logo large />
         </span>
       </section>
-    </>
+    </></Localize>
   )
 }
 
@@ -237,7 +239,7 @@ function ScrollStory() {
     },
   ]
   return (
-    <section className="scroll-story section">
+    <Localize><section className="scroll-story section">
       <div className="story-intro">
         <span className="eyebrow">02 / The way Wio works</span>
         <h2>
@@ -282,26 +284,27 @@ function ScrollStory() {
           </article>
         ))}
       </div>
-    </section>
+    </section></Localize>
   )
 }
 
 export function Examples({ id }) {
+  const { locale, t } = useLocale()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
   const selected = examples.find((example) => example.id === id)
   const filtered = examples.filter(
     (example) =>
       (category === 'All' || example.category === category) &&
-      `${example.title} ${example.description} ${example.code}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
+      `${t(example.title)} ${t(example.description)} ${example.title} ${example.code}`
+        .toLocaleLowerCase(locale)
+        .includes(query.toLocaleLowerCase(locale)),
   )
-  if (id === 'project') return <ProjectPage />
-  if (id && !selected) return <NotFound />
+  if (id === 'project') return <Localize><ProjectPage /></Localize>
+  if (id && !selected) return <Localize><NotFound /></Localize>
   if (selected)
     return (
-      <div className="section recipe-page">
+      <Localize><div className="section recipe-page">
         <a href="#examples" className="text-link">
           ← All recipes
         </a>
@@ -345,10 +348,10 @@ export function Examples({ id }) {
             </p>
           </aside>
         </div>
-      </div>
+      </div></Localize>
     )
   return (
-    <>
+    <Localize><>
       <PageIntro
         label="The how-to library"
         title={
@@ -446,7 +449,7 @@ export function Examples({ id }) {
           ))}
         </div>
       </section>
-    </>
+    </></Localize>
   )
 }
 
@@ -454,7 +457,7 @@ function ProjectPage() {
   const [path, setPath] = useState(project.files[0].path)
   const file = project.files.find((item) => item.path === path)
   return (
-    <>
+    <Localize><>
       <PageIntro
         label="Build along / complete project"
         title={
@@ -510,6 +513,6 @@ function ProjectPage() {
           </article>
         </div>
       </section>
-    </>
+    </></Localize>
   )
 }

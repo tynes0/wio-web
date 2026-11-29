@@ -1,3 +1,5 @@
+import { Localize } from './Locale.jsx'
+import { ReferenceStatus, useLocale } from './Locale.jsx'
 import { useEffect, useState } from 'react'
 import { documentedWioVersion, repoUrl } from './docsCatalog.js'
 import { latestStable, loadReleases } from './releases.js'
@@ -10,7 +12,7 @@ import './App.css'
 
 function Footer() {
   return (
-    <footer className="footer section">
+    <Localize><footer className="footer section">
       <div className="footer-top">
         <a className="brand" href="#home" aria-label="Wio home">
           <Logo />
@@ -36,14 +38,15 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <span>Wio / open-source language in development</span>
-        <span>Documentation baseline {documentedWioVersion}</span>
+        <span>Current std / {documentedWioVersion} · V1 reference *</span>
         <a href="#home">Back to the beginning ↑</a>
       </div>
-    </footer>
+    </footer></Localize>
   )
 }
 
 function App() {
+  const { locale, t } = useLocale()
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -97,8 +100,8 @@ function App() {
   }, [attempt])
   useEffect(() => {
     if (!route.anchor) window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = `Wio — ${{ home: 'A language for making things.', examples: 'Code recipes & projects', std: 'Standard library', docs: 'Documentation', releases: 'Release journal', download: 'Download' }[route.page] || 'Page not found'}`
-  }, [route.page, route.id, route.anchor])
+    document.title = `Wio — ${t({ home: 'A language for making things.', examples: 'Code recipes & projects', std: 'Standard library', docs: 'Documentation', releases: 'Release journal', download: 'Download' }[route.page] || 'Page not found')}`
+  }, [route.page, route.id, route.anchor, locale])
   async function more() {
     setState((current) => ({
       ...current,
@@ -129,7 +132,7 @@ function App() {
   }
   const retry = () => setAttempt((value) => value + 1)
   return (
-    <>
+    <Localize><>
       <Motion />
       <a
         className="skip-link"
@@ -142,6 +145,7 @@ function App() {
         Skip to content
       </a>
       <Header page={route.page} onSearch={() => setSearch(true)} />
+      <ReferenceStatus />
       {search && <Search close={() => setSearch(false)} />}
       <main id="main-content" tabIndex={-1}>
         {route.page === 'home' && <Home release={latestStable(state.releases)} />}
@@ -155,7 +159,7 @@ function App() {
         {route.page === 'not-found' && <NotFound />}
       </main>
       <Footer />
-    </>
+    </></Localize>
   )
 }
 export default App

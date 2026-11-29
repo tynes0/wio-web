@@ -1,3 +1,5 @@
+import { Localize } from './Locale.jsx'
+import { LanguageSwitch, useLocale } from './Locale.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { docsCatalog, repoUrl } from './docsCatalog.js'
 import { examples } from './examples.js'
@@ -7,17 +9,17 @@ import { shouldCloseNavigationOnLeave } from './navigation.js'
 export const Arrow = () => <span aria-hidden="true">↗</span>
 export function Logo({ large = false }) {
   return (
-    <span className={`logo-crop ${large ? 'large' : ''}`}>
+    <Localize><span className={`logo-crop ${large ? 'large' : ''}`}>
       <img src="/wio-logo.png" alt="" />
-    </span>
+    </span></Localize>
   )
 }
 export function Button({ href, children, secondary = false, ...props }) {
   return (
-    <a href={href} className={`button ${secondary ? 'secondary' : ''}`} {...props}>
+    <Localize><a href={href} className={`button ${secondary ? 'secondary' : ''}`} {...props}>
       {children}
       <Arrow />
-    </a>
+    </a></Localize>
   )
 }
 export function Code({ code, title = 'main.wio', language = 'wio', download = false }) {
@@ -38,7 +40,7 @@ export function Code({ code, title = 'main.wio', language = 'wio', download = fa
     /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:fn|async|await|use|as|let|mut|return|if|else|for|in|while|realm|component|object|extension|public|private|view|ref|enum|match|assumed|true|false|fit|const|type)\b|\b\d+(?:\.\d+)?(?:usize|u64|i32|f64)?\b)/g,
   )
   return (
-    <div className="code-window">
+    <Localize><div className="code-window">
       <div className="code-toolbar">
         <span>
           <span className="file-dot" />
@@ -87,24 +89,24 @@ export function Code({ code, title = 'main.wio', language = 'wio', download = fa
       <span className="sr-only" role="status">
         {copied}
       </span>
-    </div>
+    </div></Localize>
   )
 }
 export function PageIntro({ label, title, children }) {
   return (
-    <div className="page-intro section">
+    <Localize><div className="page-intro section">
       <span className="eyebrow">{label}</span>
       <h1>{title}</h1>
       <p>{children}</p>
-    </div>
+    </div></Localize>
   )
 }
 export function NotFound() {
   return (
-    <PageIntro label="404 / not this way" title="Let’s find the right page.">
+    <Localize><PageIntro label="404 / not this way" title="Let’s find the right page.">
       That route is not available. <a href="#docs/getting-started">Start with the documentation</a>{' '}
       or <a href="#examples">browse examples</a>.
-    </PageIntro>
+    </PageIntro></Localize>
   )
 }
 
@@ -176,7 +178,7 @@ export function Header({ page, onSearch }) {
     }
   }, [])
   return (
-    <header
+    <Localize><header
       className="header"
       ref={header}
       onMouseLeave={(event) => {
@@ -253,16 +255,17 @@ export function Header({ page, onSearch }) {
         ))}
         <a
           className={page === 'releases' ? 'active' : ''}
-          href="#releases"
+          href="#docs/changes"
           onClick={() => setMenu(null)}
         >
-          Releases
+          After v1
         </a>
         <a className="github-nav" href={repoUrl} target="_blank" rel="noreferrer">
           GitHub <Arrow />
         </a>
       </nav>
       <div className="header-actions">
+        <LanguageSwitch />
         <button className="search-trigger" aria-label="Search Wio" onClick={onSearch}>
           Search <kbd>⌘ K</kbd>
         </button>
@@ -270,37 +273,38 @@ export function Header({ page, onSearch }) {
           Get Wio <span>↓</span>
         </a>
       </div>
-    </header>
+    </header></Localize>
   )
 }
 
 export function Search({ close }) {
+  const { locale, t } = useLocale()
   const dialog = useRef()
   const [query, setQuery] = useState('')
   const matches = [
     ...examples.map((example) => ({
-      title: example.title,
-      description: example.description,
+      title: t(example.title),
+      description: t(example.description),
       href: `#examples/${example.id}`,
       category: 'Example',
     })),
-    ...docsCatalog.map((doc) => ({ ...doc, href: `#docs/${doc.id}` })),
+    ...docsCatalog.map((doc) => ({ ...doc, title: t(doc.title), description: t(doc.description), href: `#docs/${doc.id}` })),
     ...stdModules.map((module) => ({
       title: `std::${module.name}`,
-      description: module.category,
+      description: t(module.category),
       href: `#std/${module.name}`,
       category: 'Standard library',
     })),
   ]
     .filter((item) =>
-      `${item.title} ${item.description}`.toLowerCase().includes(query.toLowerCase()),
+      `${item.title} ${item.description}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)),
     )
     .slice(0, 12)
   useEffect(() => {
     dialog.current.showModal()
   }, [])
   return (
-    <dialog
+    <Localize><dialog
       className="search-dialog"
       ref={dialog}
       onClose={close}
@@ -332,7 +336,7 @@ export function Search({ close }) {
         ))}
         {!matches.length && <p>No matches. Try “async”, “JSON”, or “array”.</p>}
       </div>
-    </dialog>
+    </dialog></Localize>
   )
 }
 

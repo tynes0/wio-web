@@ -34,33 +34,20 @@ for (const doc of docsCatalog) {
   ids.add(doc.id)
 }
 
-for (const requiredId of [
-  'release-notes-0-20-8',
-  'release-notes-0-20-7',
-  'release-notes-0-20-6',
-  'release-notes-0-20-5',
-  'release-notes-0-20-4',
-  'release-notes-0-20-3',
-  'release-notes-0-20-2',
-  'release-notes-0-20-1',
-  'release-notes-0-20',
-  'release-notes-0-19',
-  'known-issues',
-  'error-codes',
-  'language-spec-0-17',
-  'application-model-0-17',
-  'language-spec-0-16',
-  'language-spec-0-13',
-  'sdk-parity-0-14',
-  'release-notes-0-16',
-  'release-acceptance-0-16',
-  'release-notes-0-14',
-  'editor-ecosystem',
-  'v1-release-plan',
-  'post-v1-roadmap',
-]) {
+for (const requiredId of ['status', 'language', 'std', 'builtin-methods', 'attributes',
+  'references', 'memory', 'async-model', 'application', 'backends', 'cli-reference',
+  'project-system', 'sdk', 'editors', 'error-codes', 'changes']) {
   if (!ids.has(requiredId))
     throw new Error(`Required documentation entry is missing: ${requiredId}`)
+}
+
+for (const doc of docsCatalog) {
+  for (const locale of ['en', 'tr']) {
+    if (!doc.localizedPaths[locale]?.startsWith(`docs/${locale}/`))
+      throw new Error(`Missing ${locale} document: ${doc.id}`)
+  }
+  if (doc.id.startsWith('release-notes-0-') || doc.category === 'Historical Specs')
+    throw new Error(`Obsolete historical entry in current catalog: ${doc.id}`)
 }
 
 console.log(

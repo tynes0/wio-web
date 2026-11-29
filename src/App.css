@@ -2112,3 +2112,35 @@ kbd {
     font-size: 13px;
   }
 }
+.language-switch select {
+  border: 1px solid var(--line, #ccc);
+  background: transparent;
+  color: inherit;
+  padding: 7px 4px;
+  border-radius: 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reference-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+  padding: 12px max(24px, calc((100vw - 1360px) / 2));
+  border-block: 1px solid var(--line, #d0d0ca);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reference-status a {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .reference-status a { margin-left: 0; }
+  .header-actions { gap: 8px; }
+}

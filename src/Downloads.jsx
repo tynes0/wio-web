@@ -1,3 +1,4 @@
+import { Localize } from './Locale.jsx'
 import { useState } from 'react'
 import { documentedWioVersion } from './docsCatalog.js'
 import { examples } from './examples.js'
@@ -16,7 +17,7 @@ import { Markdown } from './Reference.jsx'
 
 function AssetList({ assets }) {
   return (
-    <div className="asset-list">
+    <Localize><div className="asset-list">
       {assets.map((asset) => {
         const url = safeAssetUrl(asset)
         return (
@@ -33,7 +34,7 @@ function AssetList({ assets }) {
           )
         )
       })}
-    </div>
+    </div></Localize>
   )
 }
 
@@ -48,7 +49,7 @@ export function Releases({ state, id, retry, more }) {
   )
   if (selected)
     return (
-      <div className="section release-detail">
+      <Localize><div className="section release-detail">
         <a href="#releases" className="text-link">
           ← Release journal
         </a>
@@ -61,21 +62,22 @@ export function Releases({ state, id, retry, more }) {
           </a>
         </div>
         <h1>{selected.name || selected.tag_name}</h1>
-        <Markdown
-          content={selected.body || 'No notes were attached to this release.'}
-          sourcePath="README.md"
-        />
+        {/^[vV]?[1-9]\d*\./.test(selected.tag_name) ? (
+          <Markdown content={selected.body || 'No notes were attached to this release.'} sourcePath="README.md" />
+        ) : (
+          <p className="notice">Pre-v1 release files remain available here. Feature behavior is consolidated in the current reference, not separate historical guides. <a href="#docs/documentation-map">Open the reference →</a></p>
+        )}
         <h2>Files in this release</h2>
         <AssetList assets={selected.assets} />
         <a href="#download" className="text-link">
           Installation guide →
         </a>
-      </div>
+      </div></Localize>
     )
   return (
-    <>
+    <Localize><>
       <PageIntro
-        label="The release journal"
+        label="Download archive"
         title={
           <>
             A language in motion.
@@ -84,8 +86,8 @@ export function Releases({ state, id, retry, more }) {
           </>
         }
       >
-        Published releases, their notes, and every downloadable asset — synchronized from GitHub,
-        without a manually maintained changelog.
+        Download current or older toolchains. Post-v1 changes have their own section; language
+        behavior lives in the subject reference.
       </PageIntro>
       <section className="section">
         <ReleaseStatus state={state} retry={retry} />
@@ -120,13 +122,13 @@ export function Releases({ state, id, retry, more }) {
               <div>
                 <h2>{release.name || release.tag_name}</h2>
                 <p>
-                  {release.body
+                  {/^[vV]?[1-9]\d*\./.test(release.tag_name) ? release.body
                     ?.replace(/[#*`]/g, '')
                     .split('\n')
                     .filter(Boolean)
                     .slice(0, 2)
                     .join(' ')
-                    .slice(0, 180) || 'Read the release notes and download assets.'}
+                    .slice(0, 180) || 'Read the release notes and download assets.' : 'Download archived release files. Read the current reference for language behavior.'}
                 </p>
               </div>
               <Arrow />
@@ -150,34 +152,34 @@ export function Releases({ state, id, retry, more }) {
           </p>
         )}
       </section>
-    </>
+    </></Localize>
   )
 }
 
 function ReleaseStatus({ state, retry }) {
   if (state.status === 'loading')
-    return <p role="status">Looking up releases… GitHub links remain available below.</p>
+    return <Localize><p role="status">Looking up releases… GitHub links remain available below.</p></Localize>
   if (state.status === 'error')
     return (
-      <div className="notice" role="alert">
+      <Localize><div className="notice" role="alert">
         <p>
           The release service is temporarily unavailable. You can still download directly from
           GitHub.
         </p>
         <button onClick={retry}>Try again</button> <a href={githubReleases}>GitHub releases →</a>
-      </div>
+      </div></Localize>
     )
   if (state.cached)
     return (
-      <p className="notice">
+      <Localize><p className="notice">
         Showing the last deployment’s release snapshot.{' '}
         <a href={`${githubReleases}/latest`}>Check GitHub for newer builds →</a>
-      </p>
+      </p></Localize>
     )
   return (
-    <p className="fine">
+    <Localize><p className="fine">
       Synced from GitHub · latest stable release recommended · previews labeled separately.
-    </p>
+    </p></Localize>
   )
 }
 
@@ -187,7 +189,7 @@ export function Download({ state, retry }) {
   const release = latestStable(state.releases)
   const asset = release ? recommendedAsset(release.assets, platform, architecture) : null
   return (
-    <>
+    <Localize><>
       <PageIntro
         label="Install / then make something"
         title={
@@ -307,6 +309,6 @@ export function Download({ state, retry }) {
           </a>
         </aside>
       </section>
-    </>
+    </></Localize>
   )
 }

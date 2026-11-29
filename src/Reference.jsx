@@ -1,9 +1,12 @@
+import { Localize } from './Locale.jsx'
+import { useLocale } from './Locale.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   docsCatalog,
   docsByCategory,
   documentedWioVersion,
   getBlobDocUrl,
+  getRawDocUrl,
   resolveDocumentationLink,
   repoUrl,
 } from './docsCatalog.js'
@@ -40,25 +43,26 @@ function useContent(path, remote = '') {
   return state.path === path ? state : { status: 'loading', content: '' }
 }
 
-export function Markdown({ content, sourcePath }) {
+export function Markdown({ content, sourcePath, headingIds }) {
   const html = useMemo(
     () =>
       renderMarkdown(content, {
+        headingIds,
         resolveLink: (target) => resolveDocumentationLink(sourcePath, target),
       }),
-    [content, sourcePath],
+    [content, sourcePath, headingIds],
   )
-  return <article className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
+  return <Localize><article className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} /></Localize>
 }
 
 export function Docs({ id, anchor }) {
+  const { locale, t } = useLocale()
   const [query, setQuery] = useState('')
   const selected = docsCatalog.find((doc) => doc.id === id)
+  const sourcePath = selected?.localizedPaths[locale] ?? 'missing'
   const state = useContent(
-    selected?.sourcePath ?? 'missing',
-    selected
-      ? `https://raw.githubusercontent.com/tynes0/wio/v${documentedWioVersion}/${selected.sourcePath}`
-      : '',
+    sourcePath,
+    selected ? getRawDocUrl(sourcePath) : '',
   )
   const article = useRef()
   const [contents, setContents] = useState([])
@@ -73,21 +77,21 @@ export function Docs({ id, anchor }) {
       )
       if (anchor) document.getElementById(anchor)?.scrollIntoView()
     }
-  }, [state.status, anchor, id])
-  if (!selected) return <NotFound />
+  }, [state.status, state.content, anchor, id, locale])
+  if (!selected) return <Localize><NotFound /></Localize>
   const groups = docsByCategory
     .map((group) => ({
       ...group,
       items: group.items.filter((doc) =>
-        `${doc.title} ${doc.description}`.toLowerCase().includes(query.toLowerCase()),
+        `${t(doc.title)} ${t(doc.description)} ${doc.title}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)),
       ),
     }))
     .filter((group) => group.items.length)
   return (
-    <div className="docs-layout section">
+    <Localize><div className="docs-layout section">
       <aside className="docs-sidebar">
         <a href="#docs/documentation-map" className="eyebrow">
-          Documentation / {documentedWioVersion}
+          V1 reference
         </a>
         <label className="search-label">
           Find a document
@@ -121,7 +125,7 @@ export function Docs({ id, anchor }) {
         <div className="doc-meta">
           <span className="eyebrow">{selected.category}</span>
           <a
-            href={`${repoUrl}/blob/v${documentedWioVersion}/${selected.sourcePath}`}
+            href={getBlobDocUrl(sourcePath)}
             target="_blank"
             rel="noreferrer"
           >
@@ -134,11 +138,11 @@ export function Docs({ id, anchor }) {
           <div className="notice">
             <h1>Document temporarily unavailable.</h1>
             <p>The bundled copy and remote source could not be loaded.</p>
-            <a href={getBlobDocUrl(selected.sourcePath)}>Read it on GitHub →</a>
+            <a href={getBlobDocUrl(sourcePath)}>Read it on GitHub →</a>
           </div>
         )}
         {state.status === 'ready' && (
-          <Markdown content={state.content} sourcePath={selected.sourcePath} />
+          <Markdown content={state.content} sourcePath={sourcePath} headingIds={selected.headings} />
         )}
       </div>
       <aside className="table-of-contents">
@@ -153,7 +157,7 @@ export function Docs({ id, anchor }) {
           </a>
         ))}
       </aside>
-    </div>
+    </div></Localize>
   )
 }
 
@@ -199,9 +203,9 @@ export function Std({ id = '', anchor = '' }) {
   const shown = modules.filter((item) =>
     `${item.name} ${item.category}`.toLowerCase().includes(query.toLowerCase()),
   )
-  if (id && !module) return <NotFound />
+  if (id && !module) return <Localize><NotFound /></Localize>
   return (
-    <>
+    <Localize><>
       {!id && (
         <PageIntro
           label={`Standard library / current release ${documentedWioVersion}`}
@@ -365,6 +369,6 @@ export function Std({ id = '', anchor = '' }) {
           )}
         </div>
       </section>
-    </>
+    </></Localize>
   )
 }
