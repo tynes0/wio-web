@@ -55,7 +55,21 @@ test('development and technical code identities are not silently translated away
 })
 
 test('every current document has paired localized paths and translated metadata', () => {
-  assert.equal(docsCatalog.length, 38)
+  assert.equal(new Set(docsCatalog.map((doc) => doc.id)).size, docsCatalog.length)
+  for (const required of [
+    'literals',
+    'numbers',
+    'nullable-flow',
+    'closures',
+    'patterns',
+    'async-patterns',
+    'sdk-values',
+  ]) {
+    assert.ok(
+      docsCatalog.some((doc) => doc.id === required),
+      `Missing detailed reference: ${required}`,
+    )
+  }
   for (const doc of docsCatalog) {
     assert.ok(doc.localizedPaths.en.startsWith('docs/en/'))
     assert.ok(doc.localizedPaths.tr.startsWith('docs/tr/'))
