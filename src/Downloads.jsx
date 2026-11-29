@@ -1,4 +1,5 @@
 import { Localize } from './Locale.jsx'
+import { Select } from './Select.jsx'
 import { useState } from 'react'
 import { documentedWioVersion } from './docsCatalog.js'
 import { examples } from './examples.js'
@@ -238,27 +239,31 @@ export function Download({ state, retry }) {
             <div className="download-controls">
               <div>
                 <label htmlFor="download-platform">Platform</label>
-                <select
+                <Select
                   id="download-platform"
+                  label="Platform"
                   value={platform}
-                  onChange={(event) => setPlatform(event.target.value)}
-                >
-                  <option value="windows">Windows</option>
-                  <option value="linux">Linux</option>
-                  <option value="macos">macOS</option>
-                  <option value="unknown">Other / source</option>
-                </select>
+                  onChange={setPlatform}
+                  options={[
+                    { value: 'windows', label: 'Windows' },
+                    { value: 'linux', label: 'Linux' },
+                    { value: 'macos', label: 'macOS' },
+                    { value: 'unknown', label: 'Other / source' },
+                  ]}
+                />
               </div>
               <div>
                 <label htmlFor="download-architecture">Architecture</label>
-                <select
+                <Select
                   id="download-architecture"
+                  label="Architecture"
                   value={architecture}
-                  onChange={(event) => setArchitecture(event.target.value)}
-                >
-                  <option value="x64">x64</option>
-                  <option value="arm64">ARM64</option>
-                </select>
+                  onChange={setArchitecture}
+                  options={[
+                    { value: 'x64', label: 'x64' },
+                    { value: 'arm64', label: 'ARM64' },
+                  ]}
+                />
               </div>
             </div>
             <div className="download-box">

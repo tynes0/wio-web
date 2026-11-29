@@ -1,0 +1,50 @@
+.api-entry > summary {
+  position: relative;
+  padding-right: 25px;
+}
+.api-entry > summary::after {
+  content: '+';
+  position: absolute;
+  right: 1px;
+  top: 19px;
+  font: 14px/1.5 var(--mono);
+  color: var(--muted);
+}
+.api-entry[open] > summary::after {
+  content: '−';
+}
+.api-members {
+  margin-top: 30px;
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.api-members > .search-label {
+  display: block;
+  margin: 16px 0;
+}
+.api-entry.nested > summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: 10px;
+}
+.api-entry.nested > summary .api-kind {
+  display: none;
+}
+.api-entry.nested > summary::after {
+  top: 10px;
+}
+.api-entry.nested > summary code {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 11px;
+}
+.api-entry.nested > .api-entry-body {
+  padding: 8px 0 24px;
+}
+@media (max-width: 600px) {
+  .api-members {
+    padding-left: 12px;
+  }
+  .api-entry.nested > summary {
+    gap: 10px;
+  }
+}

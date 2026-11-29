@@ -1,6 +1,15 @@
 import reference from './reference-data.js'
 // Reviewed UI translations. Code, identifiers and downloads are never translated.
 export const turkish = {
+  'Declared realms:': 'Bildirilen realm yapıları:',
+  'Choose an option': 'Bir seçenek seçin',
+  'Members': 'Üyeler',
+  'Members /': 'Üyeler /',
+  'Search members': 'Üyelerde ara',
+  'Member name or signature…': 'Üye adı veya imzası…',
+  'No matching members.': 'Eşleşen üye bulunamadı.',
+  'Matching members:': 'Eşleşen üyeler:',
+  'Members are grouped inside their declaring type, not repeated as independent entries.': 'Üyeler bildiren türün içinde gruplanır; bağımsız kayıt olarak tekrarlanmaz.',
   'Source ↗ L': 'Kaynak ↗ Satır ',
   'View source ↗': 'Kaynağı gör ↗',
   'Reference unavailable': 'Referans kullanılamıyor',

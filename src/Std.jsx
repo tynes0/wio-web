@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Localize } from './Locale.jsx'
 import { useLocale } from './LocaleContext.js'
 import { documentedWioVersion, documentationRef, repoUrl } from './docsCatalog.js'
 import { stdModules } from './stdCatalog.js'
 import { Arrow, Code, NotFound, PageIntro } from './components.jsx'
+import { Select } from './Select.jsx'
+import { buildApiTree, countMembers, filterApiTree, searchApiGroups } from './std-model.js'
+import './std.css'
 
 function useReference(path) {
   const [attempt, setAttempt] = useState(0)
@@ -56,12 +59,23 @@ const kindNames = {
   attribute: 'Attribute',
 }
 
-function Entry({ entry, module, locale }) {
+function Entry({ node, module, locale, nested = false, searchTerm = '' }) {
+  const { entry, children } = node
+  const details = useRef(null)
+  const [memberQuery, setMemberQuery] = useState('')
+  const members = filterApiTree(children, { query: memberQuery, locale })
+  useEffect(() => {
+    if (searchTerm && details.current) details.current.open = true
+  }, [searchTerm])
   const { t } = useLocale()
   const url = `${repoUrl}/blob/v${documentedWioVersion}/std/${module}.wio#L${entry.line}`
   return (
     <Localize>
-      <details className="api-entry" id={`api-${entry.id}`}>
+      <details
+        ref={details}
+        className={`api-entry${nested ? ' nested' : ''}`}
+        id={`api-${entry.id}`}
+      >
         <summary>
           <span className="api-kind">{t(kindNames[entry.kind] || entry.kind)}</span>
           <code>{entry.signature}</code>
@@ -161,6 +175,33 @@ function Entry({ entry, module, locale }) {
               <Code code={entry.implementation} title={`${module}.wio / L${entry.line}`} />
             </details>
           )}
+          {!!children.length && (
+            <section className="api-members" aria-label={t('Members')}>
+              <h3>Members / {countMembers(node)}</h3>
+              {children.length > 8 && (
+                <label className="search-label">
+                  Search members
+                  <input
+                    type="search"
+                    value={memberQuery}
+                    placeholder="Member name or signature…"
+                    onChange={(event) => setMemberQuery(event.target.value)}
+                  />
+                </label>
+              )}
+              {members.map((child) => (
+                <Entry
+                  key={child.entry.id}
+                  node={child}
+                  module={module}
+                  locale={locale}
+                  nested
+                  searchTerm={memberQuery || searchTerm}
+                />
+              ))}
+              {!members.length && <p>No matching members.</p>}
+            </section>
+          )}
         </div>
       </details>
     </Localize>
@@ -192,31 +233,15 @@ export function Std({ id = '', anchor = '' }) {
       )
     )
   })
-  const matches = useMemo(() => {
-    if (!query.trim()) return []
-    return metadata.flatMap((item) =>
-      item.symbols
-        .filter((symbol) =>
-          `${symbol.qualified} ${symbol.signature}`
-            .toLocaleLowerCase(locale)
-            .includes(query.toLocaleLowerCase(locale)),
-        )
-        .map((symbol) => ({ ...symbol, module: item.name })),
-    )
-  }, [metadata, query, locale])
-  const entries =
-    module?.entries.filter(
-      (entry) =>
-        (includePrivate || entry.visibility !== 'private') &&
-        (kind === 'all' || entry.kind === kind) &&
-        normalize(`${entry.qualified} ${entry.signature} ${entry.description[locale]}`).includes(
-          normalize(apiQuery),
-        ),
-    ) || []
+  const matches = useMemo(() => searchApiGroups(metadata, query, locale), [metadata, query, locale])
+  const tree = useMemo(() => buildApiTree(module?.entries || []), [module])
+  const entries = filterApiTree(tree, { query: apiQuery, locale, kind, includePrivate })
   useEffect(() => {
     if (reference.status !== 'ready' || !anchor) return
     const target = document.getElementById(anchor)
-    if (target?.tagName === 'DETAILS') target.open = true
+    for (let parent = target; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true
+    }
     target?.scrollIntoView()
   }, [reference.status, anchor, id])
   if (id && !selected) return <NotFound />
@@ -319,7 +344,12 @@ export function Std({ id = '', anchor = '' }) {
                           </a>
                         </div>
                       ))}
-                      <h2>API reference / {module.entries.length}</h2>
+                      <h2>API reference / {tree.length}</h2>
+                      <p className="fine">Declared realms: <code>{module.entries.filter((entry) => entry.kind === 'realm').map((entry) => entry.qualified).join(', ')}</code></p>
+                      <p className="fine">
+                        Members are grouped inside their declaring type, not repeated as independent
+                        entries.
+                      </p>
                       <div className="api-controls">
                         <label className="search-label">
                           Find a declaration
@@ -332,19 +362,18 @@ export function Std({ id = '', anchor = '' }) {
                         </label>
                         <label className="search-label">
                           Declaration kind
-                          <select
+                          <Select
+                            label="Declaration kind"
                             value={kind}
-                            onChange={(event) =>
-                              setFilter({ id, query: apiQuery, kind: event.target.value })
-                            }
-                          >
-                            <option value="all">All</option>
-                            {[...new Set(module.entries.map((entry) => entry.kind))].map((item) => (
-                              <option key={item} value={item}>
-                                {t(kindNames[item] || item)}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={(value) => setFilter({ id, query: apiQuery, kind: value })}
+                            options={[
+                              { value: 'all', label: 'All' },
+                              ...[...new Set(tree.map((node) => node.entry.kind))].map((item) => ({
+                                value: item,
+                                label: kindNames[item] || item,
+                              })),
+                            ]}
+                          />
                         </label>
                         <label className="api-check">
                           <input
@@ -360,12 +389,13 @@ export function Std({ id = '', anchor = '' }) {
                         compatibility entries are labelled; a declaration alone does not prove every
                         instantiation is supported.
                       </p>
-                      {entries.map((entry) => (
+                      {entries.map((node) => (
                         <Entry
-                          key={entry.id}
-                          entry={entry}
+                          key={node.entry.id}
+                          node={node}
                           module={selected.name}
                           locale={locale}
+                          searchTerm={apiQuery}
                         />
                       ))}
                       {!entries.length && <p>No matching declarations.</p>}
@@ -402,14 +432,17 @@ export function Std({ id = '', anchor = '' }) {
                       {matches.slice(0, limit).map((symbol) => (
                         <a
                           className="api-search-result"
-                          href={`#std/${symbol.module}~api-${symbol.id}`}
-                          key={symbol.id}
+                          href={`#std/${symbol.module}~api-${symbol.anchorId}`}
+                          key={`${symbol.module}:${symbol.entry.id}`}
                         >
                           <small>
-                            {t(kindNames[symbol.kind] || symbol.kind)} · {symbol.module}
+                            {t(kindNames[symbol.entry.kind] || symbol.entry.kind)} · {symbol.module}
                           </small>
-                          <code>{symbol.signature}</code>
-                          <span>{symbol.qualified}</span>
+                          <code>{symbol.entry.signature}</code>
+                          <span>{symbol.entry.qualified}</span>
+                          {!!symbol.matchingMembers.length && (
+                            <small>Matching members: {symbol.matchingMembers.length}</small>
+                          )}
                         </a>
                       ))}
                       {matches.length > limit && (

@@ -2,6 +2,7 @@ import { Children, cloneElement, useCallback, isValidElement, useEffect, useStat
 import { chooseLocale, translateText } from './localization.js'
 import { turkish } from './translations.js'
 import { LocaleContext, useLocale } from './LocaleContext.js'
+import { Select } from './Select.jsx'
 
 export function LocaleProvider({ children }) {
   const [locale, setLocale] = useState(() => {
@@ -55,14 +56,16 @@ export function LanguageSwitch() {
   return (
     <label className="language-switch">
       <span className="sr-only">{t('Site language')}</span>
-      <select
-        aria-label={t('Site language')}
+      <Select
+        label="Site language"
         value={locale}
-        onChange={(event) => setLocale(event.target.value)}
-      >
-        <option value="en">EN</option>
-        <option value="tr">TR</option>
-      </select>
+        onChange={setLocale}
+        options={[
+          { value: 'en', label: 'EN' },
+          { value: 'tr', label: 'TR' },
+        ]}
+        compact
+      />
     </label>
   )
 }

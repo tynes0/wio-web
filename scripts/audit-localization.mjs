@@ -13,6 +13,7 @@ for (const name of [
   'Downloads.jsx',
   'Reference.jsx',
   'Std.jsx',
+  'Select.jsx',
   'examples.js',
   'stdCatalog.js',
   'releases.js',
@@ -47,6 +48,7 @@ for (const name of [
 // Reviewed program outputs, platform names, file extensions and keyboard keys
 // deliberately keep their identity in both interface languages.
 const technical = new Set([
+  'End', 'Enter', 'Home', 'Tab',
   '/ Wio',
   'ARM64',
   'ArrowDown',

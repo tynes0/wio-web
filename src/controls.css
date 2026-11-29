@@ -1,0 +1,120 @@
+.themed-select {
+  display: inline-block;
+  position: relative;
+  min-width: 130px;
+}
+.themed-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #cececa);
+  border-radius: 0;
+  background: var(--paper, #eeeee9);
+  color: var(--ink, #222321);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.themed-select-trigger:hover,
+.themed-select-trigger[aria-expanded='true'] {
+  border-color: var(--ink, #222321);
+}
+.themed-select-trigger:focus-visible {
+  outline: 2px solid var(--ink, #222321);
+  outline-offset: 3px;
+}
+.themed-select-trigger svg {
+  flex: none;
+  transition: transform 140ms ease;
+}
+.themed-select-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.themed-select-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.themed-select.compact {
+  min-width: 54px;
+}
+.themed-select.compact .themed-select-trigger {
+  min-height: 34px;
+  padding: 7px 8px;
+  gap: 8px;
+  font-size: 11px;
+}
+.themed-select-menu {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: fixed;
+  z-index: 3000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--ink, #222321);
+  background: var(--paper, #eeeee9);
+  color: var(--ink, #222321);
+  box-shadow: 0 8px 24px #22232116;
+  scrollbar-color: #85867f transparent;
+  scrollbar-width: thin;
+}
+.themed-select-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.themed-select-option[data-active='true'] {
+  background: var(--ink, #222321);
+  color: var(--paper, #eeeee9);
+}
+.themed-select-option[aria-selected='true'] {
+  font-weight: 600;
+}
+.themed-select-option[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.download-controls .themed-select,
+.api-controls .themed-select {
+  width: 100%;
+}
+.api-check input[type='checkbox'] {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+  border: 1px solid var(--ink, #222321);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper, #eeeee9);
+  cursor: pointer;
+}
+.api-check input[type='checkbox']:checked {
+  background: var(--ink, #222321);
+}
+.api-check input[type='checkbox']:checked::after {
+  content: '✓';
+  font-size: 10px;
+}
+.api-check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--ink, #222321);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .themed-select-trigger svg {
+    transition: none;
+  }
+}
