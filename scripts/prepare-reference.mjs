@@ -11,7 +11,7 @@ const special = {
   overview: 'documentation-map',
   'known-issues': 'troubleshooting',
   'vm-runtime': 'backends',
-  'vm-artifacts': 'projects',
+  'vm-artifacts': 'project-system',
   'application-model-0-17': 'application',
   'language-spec-0-17': 'application',
   'language-spec-0-16': 'async-model',
@@ -103,6 +103,16 @@ const documents = manifest.documents.map(([id, slug, category, title, titleTr]) 
     headings,
   }
 })
+// Early catalogs used a filename slug in two redirect targets. Canonicalize
+// these to route IDs and reject every unknown destination before publishing.
+for (const mapping of [aliases, paths]) {
+  for (const [key, value] of Object.entries(mapping)) {
+    if (targets.has(value)) continue
+    const target = documents.find((document) => document.slug === value)
+    if (!target) throw new Error(`Unknown redirect target: ${key} -> ${value}`)
+    mapping[key] = target.id
+  }
+}
 const data = {
   target: manifest.target,
   implementationBaseline: manifest.implementationBaseline,
