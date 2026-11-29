@@ -34,7 +34,7 @@ for (const old of oldCatalog) {
 }
 const documents = manifest.documents.map(([id, slug, category, title, titleTr]) => {
   const content = {}
-  for (const language of manifest.locales) content[language] = fs.readFileSync(path.join(root, `docs/${language}/${slug}.md`), 'utf8')
+  for (const language of manifest.locales) content[language] = fs.readFileSync(path.join(root, `docs/${language}/${slug}.md`), 'utf8').replace(/\r\n/g, '\n')
   const paragraph = (value) => value.split('\n\n').slice(1).find((text) => text.trim() && !text.startsWith('#'))?.replace(/\s+/g, ' ').trim() || ''
   const headings = [...content.en.matchAll(/^#{1,6}\s+(.+)$/gm)].map((match) => match[1].replace(/[`*_]/g, '').toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-'))
   return { id, slug, category, title, titleTr, description: paragraph(content.en),
