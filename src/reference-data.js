@@ -120,6 +120,7 @@ export default {
         'strings-characters-and-escapes',
         'interpolated-and-unicode-literals',
         'duration-spelling-and-the-v1-contract',
+        'keywords-and-contextual-names',
       ],
     },
     {
@@ -166,6 +167,7 @@ export default {
         'inference-and-numeric-literals',
         'constants',
         'lifetime-and-defaults',
+        'practical-initialization-table',
       ],
     },
     {
@@ -360,6 +362,7 @@ export default {
         'native-templates-and-exports',
         'defaults-const-parameters-and-packs',
         'specialization-ordering',
+        'work-through-a-specialization',
       ],
     },
     {
@@ -406,6 +409,8 @@ export default {
         'lifetime',
         'cycles',
         'inheritance-and-identity',
+        'construction-and-access-matrix',
+        'deterministic-destruction',
       ],
     },
     {
@@ -468,6 +473,7 @@ export default {
         'copy-versus-alias',
         'reference-depth-review',
         'escapes-and-suspension',
+        'legal-and-illegal-borrowing-patterns',
       ],
     },
     {
@@ -515,6 +521,7 @@ export default {
         'explicit-unwrap-and-propagation',
         'result-first-standard-operations',
         'error-identity',
+        'choose-recovery-at-the-right-boundary',
       ],
     },
     {
@@ -560,6 +567,7 @@ export default {
         'dictionaries-sets-and-queues',
         'spans-and-buffers',
         'checked-retrieval',
+        'choose-by-ordering-mutation-and-failure',
       ],
     },
     {
@@ -612,6 +620,30 @@ export default {
       ],
     },
     {
+      id: 'attribute-recipes',
+      slug: 'attribute-recipes',
+      category: 'Language',
+      title: 'Write attribute processors and compositions',
+      titleTr: 'Attribute işlemcisi ve birleşimi yazmak',
+      description:
+        'An attribute can be metadata, a composition of existing contracts, or a checked behavioral processor. Choose the smallest contract that does the job. All attachments below use brackets; `using cpp::header(...)` remains a separate scoped import mechanism. See [attribute rules](attributes.md) for every policy.',
+      descriptionTr:
+        'Attribute metadata, mevcut sözleşmelerin birleşimi veya denetlenen davranış işlemcisi olabilir. İşi yapan en küçük sözleşmeyi seçin. Aşağıdaki bütün eklemeler köşeli parantez kullanır; `using cpp::header(...)` ayrı kapsamlı import mekanizmasıdır. Politikalar için [attribute kurallarına](attributes.md) bakın.',
+      sourcePath: 'docs/en/attribute-recipes.md',
+      localizedPaths: {
+        en: 'docs/en/attribute-recipes.md',
+        tr: 'docs/tr/attribute-recipes.md',
+      },
+      headings: [
+        'write-attribute-processors-and-compositions',
+        'compose-reusable-metadata',
+        'wrap-a-synchronous-invocation',
+        'derive-a-checked-member',
+        'compile-time-validation',
+        'native-liveness-guards',
+      ],
+    },
+    {
       id: 'reflection',
       slug: 'reflection',
       category: 'Language',
@@ -632,6 +664,7 @@ export default {
         'enums-and-flagsets',
         'user-traits',
         'exported-metadata',
+        'inspect-a-descriptor-without-bypassing-access',
       ],
     },
     {
@@ -703,6 +736,8 @@ export default {
         'bounded-executors',
         'gui-and-foreign-threads',
         'shutdown-and-v1-qualification',
+        'a-joined-atomic-counter',
+        'channels-futures-and-shutdown',
       ],
     },
     {
@@ -726,6 +761,8 @@ export default {
         'systems-and-stages',
         'failure-and-shutdown',
         'host-integration',
+        'own-a-reusable-system',
+        'ordering-fixed-steps-and-resources',
       ],
     },
     {
@@ -776,6 +813,31 @@ export default {
       ],
     },
     {
+      id: 'native-project',
+      slug: 'native-project',
+      category: 'Integration',
+      title: 'Build a C++ library and Wio SDK host',
+      titleTr: "C++ kütüphanesi ve Wio SDK host'u geliştirmek",
+      description:
+        'This complete project calls C++ from Wio, then calls the exported Wio function from a C++ host. It uses a native POD component, read/write extensions, a shared module and canonical SDK values. It has no third-party library dependency.',
+      descriptionTr:
+        "Bu tam proje Wio'dan C++ çağırır, sonra export edilen Wio fonksiyonunu C++ host'tan çağırır. Native POD component, okuma/yazma extension'ları, shared modül ve canonical SDK değerleri kullanır. Üçüncü taraf kütüphane gerektirmez.",
+      sourcePath: 'docs/en/native-project.md',
+      localizedPaths: {
+        en: 'docs/en/native-project.md',
+        tr: 'docs/tr/native-project.md',
+      },
+      headings: [
+        'build-a-c-library-and-wio-sdk-host',
+        'define-the-foreign-layout',
+        'bind-the-component-and-free-functions',
+        'configure-the-two-compiler-boundaries',
+        'invoke-from-the-host',
+        'check-build-and-run',
+        'vm-and-deployment-boundaries',
+      ],
+    },
+    {
       id: 'sdk',
       slug: 'sdk',
       category: 'Integration',
@@ -796,6 +858,7 @@ export default {
         'sessions-tasks-and-reload',
         'values-and-supported-shapes',
         'deploying-a-host',
+        'legacy-typed-wrapper-and-migration',
       ],
     },
     {
@@ -823,15 +886,40 @@ export default {
       ],
     },
     {
+      id: 'sdk-hosting',
+      slug: 'sdk-hosting',
+      category: 'Integration',
+      title: 'Host modules, sessions and tasks',
+      titleTr: 'Modül, session ve task host etmek',
+      description:
+        'The [native project tutorial](native-project.md) is the shortest complete shared module host. Use this chapter when the host owns lifecycle, independent instances, static linkage, tasks or reload. These are explicit contracts, not consequences of finding a DLL with the right filename.',
+      descriptionTr:
+        "[Native proje eğitimi](native-project.md), tam shared modül host'u için en kısa yoldur. Yaşam döngüsü, bağımsız instance'lar, static link, task veya reload host'a aitse bu bölümü kullanın. Bunlar doğru isimli DLL bulmanın kendiliğinden sağladığı şeyler değil açık sözleşmelerdir.",
+      sourcePath: 'docs/en/sdk-hosting.md',
+      localizedPaths: {
+        en: 'docs/en/sdk-hosting.md',
+        tr: 'docs/tr/sdk-hosting.md',
+      },
+      headings: [
+        'host-modules-sessions-and-tasks',
+        'select-the-correct-api',
+        'run-a-complete-shared-and-static-session-host',
+        'drive-lifecycle-explicitly',
+        'host-async-work-without-blocking-the-main-pump',
+        'read-reflection-through-descriptors',
+        'reload-and-failure-handling',
+      ],
+    },
+    {
       id: 'cli-reference',
       slug: 'cli',
       category: 'Tools',
       title: 'Command line reference',
       titleTr: 'Komut satırı referansı',
       description:
-        'Run `wio` or `wio --help` for the command overview. `wio help COMMAND SUBCOMMAND` and `--help` on a command show its accepted options. The CLI distinguishes source analysis, compiler development, project builds and distribution packaging.',
+        'Run `wio` or `wio --help` for the command overview. `wio help COMMAND SUBCOMMAND` and `--help` on a command show its accepted options. The CLI distinguishes source analysis, compiler development, project builds and distribution packaging. The [complete option tables](cli-options.md) list every captured command form and direct compiler switch with its current description.',
       descriptionTr:
-        "Genel görünüm için `wio` veya `wio --help` çalıştırın. `wio help KOMUT ALTKOMUT` ve komutun `--help` seçeneği kabul edilen ayarları gösterir. CLI kaynak analizi, derleyici geliştirme, proje build'i ve dağıtım paketlemesini ayırır.",
+        '[Tam seçenek tabloları](cli-options.md), komut biçimlerini ve doğrudan derleyici anahtarlarını güncel açıklamalarıyla ayrı listeler.',
       sourcePath: 'docs/en/cli.md',
       localizedPaths: {
         en: 'docs/en/cli.md',
@@ -846,6 +934,55 @@ export default {
         'run-arguments-and-artifact-inspection',
         'vm-policy-options',
         'environment-and-source-migrations',
+      ],
+    },
+    {
+      id: 'cli-options',
+      slug: 'cli-options',
+      category: 'Tools',
+      title: 'Command options and compiler switches',
+      titleTr: 'Komut seçenekleri ve derleyici anahtarları',
+      description:
+        'These tables list the installed CLI option surface. Read [CLI workflows](cli.md) and [project settings](projects.md) for defaults, conflicts and manifest resolution. A spelling accepted by a parser does not waive a command-specific validation rule.',
+      descriptionTr:
+        'Bu tablolar kurulu CLI seçeneklerini listeler. Varsayılanlar, çakışmalar ve manifest çözümü için [CLI akışlarını](cli.md) ve [proje ayarlarını](projects.md) okuyun. Parser bir yazımı kabul etse bile komuta özel doğrulama kuralı kaldırılmaz.',
+      sourcePath: 'docs/en/cli-options.md',
+      localizedPaths: {
+        en: 'docs/en/cli-options.md',
+        tr: 'docs/tr/cli-options.md',
+      },
+      headings: [
+        'command-options-and-compiler-switches',
+        'wio-project-new',
+        'wio-project-describe',
+        'wio-project-check',
+        'wio-project-build',
+        'wio-project-run',
+        'wio-project-test',
+        'wio-project-package',
+        'wio-build',
+        'wio-test',
+        'wio-bind-new',
+        'wio-bind-import',
+        'wio-env-print',
+        'wio-env-setup',
+        'wio-env-status',
+        'wio-env-remove',
+        'wio-env-doctor',
+        'wio-package',
+        'wio-perf-smoke',
+        'wio-migrate-attributes',
+        'wio-migrate-applications',
+        'wio-file-run',
+        'wio-file-check',
+        'wio-file-tokens',
+        'wio-file-ast',
+        'wio-file-typed-wir',
+        'wio-file-lowered-wir',
+        'wio-file-bytecode',
+        'wio-file-disassemble',
+        'direct-compiler-options',
+        'defaults-and-validation',
       ],
     },
     {
@@ -896,6 +1033,7 @@ export default {
         'shared-language-service',
         'debugging',
         'formatter-and-diagnostics',
+        'diagnose-an-editor-versus-terminal-mismatch',
       ],
     },
     {
@@ -919,6 +1057,7 @@ export default {
         'differential-backend-tests',
         'wio-bench',
         'release-validation',
+        'run-a-repeatable-comparison',
       ],
     },
     {
@@ -991,6 +1130,8 @@ export default {
         'choose-a-family',
         'current-contracts-worth-noticing',
         'standardization-pass',
+        'read-a-complete-api-entry',
+        'failure-units-and-cost-checklist',
       ],
     },
     {
@@ -1232,5 +1373,12 @@ export default {
     'docs/en/builtins.md': 'builtin-methods',
     'docs/en/diagnostics.md': 'error-codes',
     'docs/en/changes.md': 'changes',
+    'docs/en/literals.md': 'literals',
+    'docs/en/numbers.md': 'numbers',
+    'docs/en/nullable-flow.md': 'nullable-flow',
+    'docs/en/closures.md': 'closures',
+    'docs/en/patterns.md': 'patterns',
+    'docs/en/async-patterns.md': 'async-patterns',
+    'docs/en/sdk-values.md': 'sdk-values',
   },
 }

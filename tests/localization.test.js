@@ -64,6 +64,10 @@ test('every current document has paired localized paths and translated metadata'
     'patterns',
     'async-patterns',
     'sdk-values',
+    'attribute-recipes',
+    'native-project',
+    'sdk-hosting',
+    'cli-options',
   ]) {
     assert.ok(
       docsCatalog.some((doc) => doc.id === required),

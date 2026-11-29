@@ -85,6 +85,12 @@ after validation; no compiler/runtime source is modified.
 
 ## Vercel deployment
 
+The reference catalog is generated from the pinned Wio documentation catalog.
+`node scripts/prepare-reference.mjs WIO_SOURCE_ROOT` updates only this site's
+metadata. Use `--write-redirects` explicitly only when maintaining the core
+repository's redirect manifest as well. Normal publication must not mutate an
+otherwise frozen compiler checkout.
+
 Retain the existing Wio Vercel project and its production alias.
 
 Recommended settings:

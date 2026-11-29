@@ -64,9 +64,13 @@ for (const old of oldCatalog) {
   if (id !== old.id) aliases[old.id] = id
   paths[old.sourcePath] = id
 }
-const retirement = JSON.parse(fs.readFileSync(path.join(root, 'docs/reference/retired.json'), 'utf8'))
+const retirement = JSON.parse(
+  fs.readFileSync(path.join(root, 'docs/reference/retired.json'), 'utf8'),
+)
 for (const item of retirement.retired) {
-  const row = manifest.documents.find((candidate) => `docs/en/${candidate[1]}.md` === item.replacement[0])
+  const row = manifest.documents.find(
+    (candidate) => `docs/en/${candidate[1]}.md` === item.replacement[0],
+  )
   if (row) paths[item.path] = row[0]
 }
 const documents = manifest.documents.map(([id, slug, category, title, titleTr]) => {
@@ -126,10 +130,12 @@ fs.writeFileSync(
     JSON.stringify(data, null, 2) +
     '\n',
 )
-fs.writeFileSync(
-  path.join(root, 'docs/reference/redirects.json'),
-  JSON.stringify({ aliases, paths }, null, 2) + '\n',
-)
+if (process.argv.includes('--write-redirects')) {
+  fs.writeFileSync(
+    path.join(root, 'docs/reference/redirects.json'),
+    JSON.stringify({ aliases, paths }, null, 2) + '\n',
+  )
+}
 console.log(
   `Prepared ${documents.length} paired documents and ${Object.keys(paths).length} legacy path redirects.`,
 )
