@@ -1,16 +1,23 @@
 # Wio Web
 
 The Wio learning website uses React and Vite, with a small cached Vercel function
-for the GitHub release feed. Documentation and std sources follow the published
-Wio `0.20.5` baseline. Downloads follow the latest published stable release,
-independently of the documentation baseline.
+for the GitHub release feed. The bilingual documentation describes the target
+Wio v1 contract; development asterisks explicitly mark absent/partial features.
+This is not a v1 release announcement. Current std sources follow the published
+`0.20.8` baseline. Downloads follow actual published stable releases.
 
 ## What the site does
 
 - Offers complete, searchable Wio recipes and a multi-module Pulse project.
-- Bundles the canonical documentation and all std source modules from the release tag.
-- Shows source-level std declaration signatures, including compatibility/private declarations.
-- Reads release notes and assets automatically from GitHub, with older releases and pagination.
+- Bundles 38 English/Turkish topic pairs from a pinned documentation commit.
+- Describes all 60 current std modules and 3,858 source declarations, with actual
+  types, parameters/defaults, returns, behavior, examples, native symbols and access.
+- Preserves real Option/Try compatibility signatures until the std migration lands.
+- Provides an explained development marker rather than silently claiming full parity.
+- Reads release assets automatically, with older downloads and pagination; keeps
+  user-facing change notes reserved for the post-v1 baseline.
+- Switches the full interface, guides and API prose between reviewed English and
+  Turkish without sending visitor text to a translation provider.
 - Recommends only a compatible platform/architecture installer or portable archive.
 - Supports keyboard navigation, command search, responsive layouts, and reduced motion.
 
@@ -21,11 +28,23 @@ The documentation source of truth remains in the main Wio repository:
 - `README.md`
 - `docs/`
 
-`scripts/sync-content.mjs` downloads the documentation catalog and the actual std
-inventory from the `documentedWioVersion` tag into ignored `public/content/`.
-This happens before every production build. Documents are served locally, with
-a version-pinned GitHub raw fallback. Updating the product baseline refreshes
-the std page without duplicating its signatures by hand.
+`src/reference-data.js` is generated from Wio's `docs/reference/catalog.json`.
+`documentationRef` pins the merged documentation commit; `documentedWioVersion`
+independently pins current std signatures/sources. `scripts/sync-content.mjs`
+bundles both languages, std reference JSON and release data into ignored
+`public/content/` before production builds. Std source digests are verified
+against the released std. Documents have a commit-pinned raw fallback.
+
+To update the reference, regenerate it in the compiler repository, run its
+focused documentation checks, merge it, update `documentationRef`, and run
+`node scripts/prepare-reference.mjs WIO_SOURCE_ROOT`. `WIO_DOCS_ROOT` optionally
+uses an explicit local source during development; production builds use the pin.
+Old path aliases and canonical heading IDs preserve navigation across locale
+switches. Internal plans and engineering snapshots are not competing public docs.
+
+Reviewed translations live with each chapter/API record and in
+`src/translations.js`. Code and technical identities are not translated. The UI
+audit fails on unreviewed static text; adding content requires both languages.
 
 The new geometric W logo is preserved as `public/wio-logo.png`. CSS crops only
 its display viewport; the supplied image is not modified.

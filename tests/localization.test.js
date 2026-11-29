@@ -2,7 +2,16 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { chooseLocale, translateText } from '../src/localization.js'
 import { turkish } from '../src/translations.js'
-import { docsCatalog, canonicalDocId, documentedWioVersion, referenceTargetVersion, resolveDocumentationLink } from '../src/docsCatalog.js'
+import {
+  docsCatalog,
+  canonicalDocId,
+  documentedWioVersion,
+  referenceTargetVersion,
+  resolveDocumentationLink,
+  documentationRef,
+  getRawDocUrl,
+} from '../src/docsCatalog.js'
+import reference from '../src/reference-data.js'
 import { renderMarkdown } from '../src/markdown.js'
 import { readRoute } from '../src/routing.js'
 
@@ -25,6 +34,26 @@ test('v1 reference does not relabel current downloads or std as v1', () => {
   assert.equal(documentedWioVersion, '0.20.8')
 })
 
+test('public documents are pinned independently of current std release data', () => {
+  assert.match(documentationRef, /^[0-9a-f]{40}$/)
+  assert.ok(getRawDocUrl('docs/tr/types.md').includes(`/${documentationRef}/docs/tr/types.md`))
+})
+
+test('every legacy route/path targets an existing current topic', () => {
+  const ids = new Set(docsCatalog.map((doc) => doc.id))
+  for (const target of [...Object.values(reference.aliases), ...Object.values(reference.paths)]) {
+    assert.ok(ids.has(target), target)
+  }
+})
+
+test('development and technical code identities are not silently translated away', () => {
+  const marker =
+    '* Development is ongoing. Marked features may be unavailable or only partially implemented.'
+  assert.ok(translateText(marker, 'tr', turkish).startsWith('*'))
+  assert.equal(translateText('std::Result<T>', 'tr', turkish), 'std::Result<T>')
+  assert.equal(translateText('main.wio', 'tr', turkish), 'main.wio')
+})
+
 test('every current document has paired localized paths and translated metadata', () => {
   assert.equal(docsCatalog.length, 38)
   for (const doc of docsCatalog) {
@@ -39,9 +68,12 @@ test('every current document has paired localized paths and translated metadata'
 
 test('retired guide paths and version ids resolve to consolidated topics', () => {
   assert.equal(canonicalDocId('release-notes-0-20-8'), 'changes')
-  assert.equal(readRoute('#docs/language-spec-0-17').id, 'language')
+  assert.equal(readRoute('#docs/language-spec-0-17').id, 'application')
   assert.equal(readRoute('#docs/editor-ecosystem').id, 'editors')
-  assert.equal(resolveDocumentationLink('docs/en/overview.md', '../tr/objects.md').href, '#docs/objects')
+  assert.equal(
+    resolveDocumentationLink('docs/en/overview.md', '../tr/objects.md').href,
+    '#docs/objects',
+  )
 })
 
 test('translated headings keep canonical cross-language deep links', () => {

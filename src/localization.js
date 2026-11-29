@@ -16,8 +16,11 @@ export function translateText(value, locale, dictionary) {
     if (source) return `${source[1]} kaynak kodu`
     const preview = key.match(/^Explore (.+) →$/)
     if (preview) return `${translateText(preview[1], locale, dictionary)} bölümünü incele →`
-    const unavailable = key.match(/^No verified (\S+) (\S+) binary is listed in the current release\. We won’t give you an installer for the wrong platform\.$/)
-    if (unavailable) return `Mevcut sürümde doğrulanmış ${unavailable[1]} ${unavailable[2]} çıktısı yok. Yanlış platform için kurulum programı sunmuyoruz.`
+    const unavailable = key.match(
+      /^No verified (\S+) (\S+) binary is listed in the current release\. We won’t give you an installer for the wrong platform\.$/,
+    )
+    if (unavailable)
+      return `Mevcut sürümde doğrulanmış ${unavailable[1]} ${unavailable[2]} çıktısı yok. Yanlış platform için kurulum programı sunmuyoruz.`
     return value
   }
   const leading = value.match(/^\s*/)[0]

@@ -126,8 +126,10 @@ export default {
         "types-and-nullability",
         "primitive-and-compound-types",
         "null-is-not-a-universal-value",
+        "explicit-nullable-types",
         "aliases-and-nominal-identity",
-        "enums-flags-and-flagsets"
+        "enums-flags-and-flagsets",
+        "array-and-callable-spelling"
       ]
     },
     {
@@ -148,7 +150,8 @@ export default {
         "numeric-behavior",
         "fit",
         "fit-and-cast-separation",
-        "mutation-and-evaluation"
+        "mutation-and-evaluation",
+        "binding-order-and-pipelines"
       ]
     },
     {
@@ -191,7 +194,9 @@ export default {
         "methods-and-extensions",
         "lambda-and-capture",
         "native-callbacks",
-        "errors-and-async"
+        "errors-and-async",
+        "entry-and-return-coverage",
+        "defaults-and-guards"
       ]
     },
     {
@@ -212,7 +217,9 @@ export default {
         "inference-and-defaults",
         "explicit-specialization",
         "constraints-and-traits",
-        "native-templates-and-exports"
+        "native-templates-and-exports",
+        "defaults-const-parameters-and-packs",
+        "specialization-ordering"
       ]
     },
     {
@@ -440,7 +447,11 @@ export default {
         "declare-an-attribute",
         "behavioral-phases",
         "composition-and-derivation",
-        "v1-migration"
+        "v1-migration",
+        "typed-declarations-and-arguments",
+        "policy-vocabulary",
+        "compiler-supported-attributes",
+        "processor-execution-boundaries"
       ]
     },
     {
@@ -610,7 +621,10 @@ export default {
         "files",
         "projects",
         "toolchain-and-contributor-commands",
-        "diagnostics-and-exit-status"
+        "diagnostics-and-exit-status",
+        "run-arguments-and-artifact-inspection",
+        "vm-policy-options",
+        "environment-and-source-migrations"
       ]
     },
     {
@@ -632,7 +646,9 @@ export default {
         "check-build-and-run",
         "hybrid-projects",
         "deployment-and-relocation",
-        "remaining-closure"
+        "remaining-closure",
+        "discovery-and-explicit-overrides",
+        "vm-manifest-contract"
       ]
     },
     {
@@ -838,16 +854,16 @@ export default {
     "release-notes-0-19": "changes",
     "known-issues": "troubleshooting",
     "overview": "documentation-map",
-    "language-spec-0-17": "language",
+    "language-spec-0-17": "application",
     "application-model-0-17": "application",
-    "language-spec-0-16": "language",
-    "language-spec-0-15": "language",
-    "language-spec-0-13": "language",
+    "language-spec-0-16": "async-model",
+    "language-spec-0-15": "attributes",
+    "language-spec-0-13": "text",
     "language-spec-v1": "language",
-    "language-spec-0-11": "language",
-    "language-spec-0-10": "language",
-    "language-spec-0-9": "language",
-    "language-spec-0-8": "language",
+    "language-spec-0-11": "errors",
+    "language-spec-0-10": "generics",
+    "language-spec-0-9": "generics",
+    "language-spec-0-8": "types",
     "std-spec-0-11": "std",
     "async-evolution": "async-model",
     "attribute-system": "attributes",
@@ -899,16 +915,16 @@ export default {
     "docs/WIO_GETTING_STARTED.md": "getting-started",
     "docs/WIO_CLI_REFERENCE.md": "cli-reference",
     "docs/WIO_LANGUAGE_DRAFT.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_17.md": "language",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_17.md": "application",
     "docs/WIO_0_17_APPLICATION_MODEL.md": "application",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_16.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_15.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_13.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_V1_COHERENCE.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_11.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_10.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_9.md": "language",
-    "docs/spec/WIO_LANGUAGE_SPEC_0_8.md": "language",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_16.md": "references",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_15.md": "attributes",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_13.md": "text",
+    "docs/spec/WIO_LANGUAGE_SPEC_V1_COHERENCE.md": "status",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_11.md": "errors",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_10.md": "generics",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_9.md": "generics",
+    "docs/spec/WIO_LANGUAGE_SPEC_0_8.md": "types",
     "docs/spec/WIO_STD_SPEC_0_11.md": "std",
     "docs/WIO_ASYNC_MODEL.md": "async-model",
     "docs/WIO_ASYNC_EVOLUTION_PLAN.md": "async-model",

@@ -9,11 +9,20 @@ export const latestReleaseUrl = `${repoUrl}/releases/latest`
 // Download/std baseline and reference target are deliberately independent.
 export const documentedWioVersion = reference.implementationBaseline
 export const referenceTargetVersion = reference.target
-export const documentationRef = 'main'
+export const documentationRef = '567e649c7324f291a075badd1778b4115e8c8f2a'
 export const docsCatalog = reference.documents
-export const categoryOrder = ['Start', 'Language', 'Runtime', 'Integration', 'Tools', 'Reference', 'Support']
+export const categoryOrder = [
+  'Start',
+  'Language',
+  'Runtime',
+  'Integration',
+  'Tools',
+  'Reference',
+  'Support',
+]
 export const docsByCategory = categoryOrder.map((category) => ({
-  category, items: docsCatalog.filter((doc) => doc.category === category),
+  category,
+  items: docsCatalog.filter((doc) => doc.category === category),
 }))
 
 export const canonicalDocId = (id) => reference.aliases[id] || id
@@ -38,8 +47,10 @@ function normalizeRepoPath(sourcePath, targetPath) {
 }
 
 function findDocument(sourcePath) {
-  return docsCatalog.find((doc) => Object.values(doc.localizedPaths).includes(sourcePath)) ||
+  return (
+    docsCatalog.find((doc) => Object.values(doc.localizedPaths).includes(sourcePath)) ||
     docsCatalog.find((doc) => doc.id === reference.paths[sourcePath])
+  )
 }
 
 export function resolveDocumentationLink(sourcePath, target) {
@@ -52,6 +63,7 @@ export function resolveDocumentationLink(sourcePath, target) {
   const [pathPart, fragment = ''] = trimmed.split('#', 2)
   const normalized = normalizeRepoPath(sourcePath, pathPart)
   const internal = findDocument(normalized)
-  if (internal) return { href: `#docs/${internal.id}${fragment ? `~${fragment}` : ''}`, external: false }
+  if (internal)
+    return { href: `#docs/${internal.id}${fragment ? `~${fragment}` : ''}`, external: false }
   return { href: `${getBlobDocUrl(normalized)}${fragment ? `#${fragment}` : ''}`, external: true }
 }
