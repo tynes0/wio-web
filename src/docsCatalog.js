@@ -4,9 +4,17 @@ export const repoUrl = `https://github.com/${repoOwner}/${repoName}`
 export const releaseApiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/releases/latest`
 export const releasesApiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/releases?per_page=100`
 export const latestReleaseUrl = `${repoUrl}/releases/latest`
-export const documentedWioVersion = '0.20.7'
+export const documentedWioVersion = '0.20.8'
 
 export const docsCatalog = [
+  {
+    id: 'release-notes-0-20-8',
+    title: 'Wio 0.20.8 Native and VM Parity Fixes',
+    category: 'Release',
+    description:
+      'Real application delta, independent component copies and f32 rounding. Rebuild existing VM applications to replace zero-delta entry bytecode.',
+    sourcePath: 'docs/WIO_0_20_8_RELEASE_NOTES.md',
+  },
   {
     id: 'release-notes-0-20-7',
     title: 'Wio 0.20.7 VM Library Builds',
