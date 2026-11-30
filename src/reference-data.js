@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.20.8',
+  implementationBaseline: '0.20.9',
   documents: [
     {
       id: 'documentation-map',
@@ -1378,7 +1378,11 @@ export default {
     'docs/en/nullable-flow.md': 'nullable-flow',
     'docs/en/closures.md': 'closures',
     'docs/en/patterns.md': 'patterns',
+    'docs/en/attribute-recipes.md': 'attribute-recipes',
     'docs/en/async-patterns.md': 'async-patterns',
+    'docs/en/native-project.md': 'native-project',
     'docs/en/sdk-values.md': 'sdk-values',
+    'docs/en/sdk-hosting.md': 'sdk-hosting',
+    'docs/en/cli-options.md': 'cli-options',
   },
 }
