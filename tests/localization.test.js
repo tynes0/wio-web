@@ -31,7 +31,7 @@ test('reviewed Turkish text preserves React boundary whitespace', () => {
 
 test('v1 reference does not relabel current downloads or std as v1', () => {
   assert.equal(referenceTargetVersion, '1.0')
-  assert.equal(documentedWioVersion, '0.20.9')
+  assert.equal(documentedWioVersion, '0.20.10')
 })
 
 test('public documents are pinned independently of current std release data', () => {
