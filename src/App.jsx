@@ -1,49 +1,56 @@
+import { Localize } from './Locale.jsx'
+import { ReferenceStatus } from './Locale.jsx'
+import { useLocale } from './LocaleContext.js'
 import { useEffect, useState } from 'react'
 import { documentedWioVersion, repoUrl } from './docsCatalog.js'
 import { latestStable, loadReleases } from './releases.js'
 import { readRoute } from './routing.js'
 import { Arrow, Header, Logo, Motion, NotFound, Search } from './components.jsx'
 import { Home, Examples } from './Learning.jsx'
-import { Docs, Std } from './Reference.jsx'
+import { Docs } from './Reference.jsx'
+import { Std } from './Std.jsx'
 import { Download, Releases } from './Downloads.jsx'
 import './App.css'
 
 function Footer() {
   return (
-    <footer className="footer section">
-      <div className="footer-top">
-        <a className="brand" href="#home" aria-label="Wio home">
-          <Logo />
-          <strong>wio</strong>
-        </a>
-        <p>
-          For the things
-          <br />
-          you haven’t made yet.
-        </p>
-        <div>
-          <a href="#docs/getting-started">Start here</a>
-          <a href="#examples">Examples</a>
-          <a href="#std">Standard library</a>
-        </div>
-        <div>
-          <a href="#releases">Releases</a>
-          <a href={repoUrl}>
-            GitHub <Arrow />
+    <Localize>
+      <footer className="footer section">
+        <div className="footer-top">
+          <a className="brand" href="#home" aria-label="Wio home">
+            <Logo />
+            <strong>wio</strong>
           </a>
-          <a href="#docs/known-issues">Known issues</a>
+          <p>
+            For the things
+            <br />
+            you haven’t made yet.
+          </p>
+          <div>
+            <a href="#docs/getting-started">Start here</a>
+            <a href="#examples">Examples</a>
+            <a href="#std">Standard library</a>
+          </div>
+          <div>
+            <a href="#releases">Releases</a>
+            <a href={repoUrl}>
+              GitHub <Arrow />
+            </a>
+            <a href="#docs/known-issues">Known issues</a>
+          </div>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <span>Wio / open-source language in development</span>
-        <span>Documentation baseline {documentedWioVersion}</span>
-        <a href="#home">Back to the beginning ↑</a>
-      </div>
-    </footer>
+        <div className="footer-bottom">
+          <span>Wio / open-source language in development</span>
+          <span>Current std / {documentedWioVersion} · V1 reference *</span>
+          <a href="#home">Back to the beginning ↑</a>
+        </div>
+      </footer>
+    </Localize>
   )
 }
 
 function App() {
+  const { locale, t } = useLocale()
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -97,8 +104,8 @@ function App() {
   }, [attempt])
   useEffect(() => {
     if (!route.anchor) window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = `Wio — ${{ home: 'A language for making things.', examples: 'Code recipes & projects', std: 'Standard library', docs: 'Documentation', releases: 'Release journal', download: 'Download' }[route.page] || 'Page not found'}`
-  }, [route.page, route.id, route.anchor])
+    document.title = `Wio — ${t({ home: 'A language for making things.', examples: 'Code recipes & projects', std: 'Standard library', docs: 'Documentation', releases: 'Release journal', download: 'Download' }[route.page] || 'Page not found')}`
+  }, [route.page, route.id, route.anchor, locale, t])
   async function more() {
     setState((current) => ({
       ...current,
@@ -129,33 +136,36 @@ function App() {
   }
   const retry = () => setAttempt((value) => value + 1)
   return (
-    <>
-      <Motion />
-      <a
-        className="skip-link"
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault()
-          document.getElementById('main-content')?.focus()
-        }}
-      >
-        Skip to content
-      </a>
-      <Header page={route.page} onSearch={() => setSearch(true)} />
-      {search && <Search close={() => setSearch(false)} />}
-      <main id="main-content" tabIndex={-1}>
-        {route.page === 'home' && <Home release={latestStable(state.releases)} />}
-        {route.page === 'examples' && <Examples id={route.id} />}
-        {route.page === 'std' && <Std id={route.id} anchor={route.anchor} />}
-        {route.page === 'docs' && <Docs id={route.id} anchor={route.anchor} />}
-        {route.page === 'releases' && (
-          <Releases state={state} id={route.id} retry={retry} more={more} />
-        )}
-        {route.page === 'download' && <Download state={state} retry={retry} />}
-        {route.page === 'not-found' && <NotFound />}
-      </main>
-      <Footer />
-    </>
+    <Localize>
+      <>
+        <Motion />
+        <a
+          className="skip-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault()
+            document.getElementById('main-content')?.focus()
+          }}
+        >
+          Skip to content
+        </a>
+        <Header page={route.page} onSearch={() => setSearch(true)} />
+        <ReferenceStatus />
+        {search && <Search close={() => setSearch(false)} />}
+        <main id="main-content" tabIndex={-1}>
+          {route.page === 'home' && <Home release={latestStable(state.releases)} />}
+          {route.page === 'examples' && <Examples id={route.id} />}
+          {route.page === 'std' && <Std id={route.id} anchor={route.anchor} />}
+          {route.page === 'docs' && <Docs id={route.id} anchor={route.anchor} />}
+          {route.page === 'releases' && (
+            <Releases state={state} id={route.id} retry={retry} more={more} />
+          )}
+          {route.page === 'download' && <Download state={state} retry={retry} />}
+          {route.page === 'not-found' && <NotFound />}
+        </main>
+        <Footer />
+      </>
+    </Localize>
   )
 }
 export default App

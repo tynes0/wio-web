@@ -5,9 +5,10 @@ export function readRoute(hash = globalThis.location?.hash ?? '') {
   if (['home', 'download', 'releases', 'examples', 'docs', 'std'].includes(page)) {
     return {
       page,
-      id: id || (page === 'docs' ? 'getting-started' : ''),
+      id: page === 'docs' ? canonicalDocId(id || 'getting-started') : id,
       anchor,
     }
   }
   return { page: path ? 'not-found' : 'home', id: '', anchor: '' }
 }
+import { canonicalDocId } from './docsCatalog.js'

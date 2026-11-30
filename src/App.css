@@ -2112,3 +2112,69 @@ kbd {
     font-size: 13px;
   }
 }
+.language-switch select {
+  border: 1px solid var(--line, #ccc);
+  background: transparent;
+  color: inherit;
+  padding: 7px 4px;
+  border-radius: 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reference-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+  padding: 12px max(24px, calc((100vw - 1360px) / 2));
+  border-block: 1px solid var(--line, #d0d0ca);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reference-status a {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .reference-status a { margin-left: 0; }
+  .header-actions { gap: 8px; }
+}
+.api-entry {
+  border-top: 1px solid var(--line, #ccc);
+}
+.api-entry > summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 60px;
+  gap: 12px;
+  align-items: baseline;
+  padding: 18px 0;
+  list-style: none;
+}
+.api-entry > summary::-webkit-details-marker { display: none; }
+.api-entry > summary code { overflow-wrap: anywhere; font-size: 12px; line-height: 1.8; }
+.api-kind, .api-visibility { font: 11px/1.8 var(--mono); color: var(--muted); }
+.api-entry[open] > summary { font-weight: 600; }
+.api-entry-body { padding: 0 0 32px; font-size: 14px; line-height: 1.8; }
+.api-entry-body h3 { margin: 28px 0 10px; font-size: 16px; }
+.api-entry-body .code-window { margin-block: 18px; }
+.api-parameters { width: 100%; border-collapse: collapse; font-size: 12px; }
+.api-parameters th, .api-parameters td { border-bottom: 1px solid var(--line, #ccc); text-align: left; padding: 12px 8px; vertical-align: top; }
+.api-parameters code, .parameter-attribute { overflow-wrap: anywhere; }
+.parameter-attribute { display: block; margin-top: 8px; }
+.api-controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 24px 0; align-items: end; }
+.api-controls .search-label:first-child { flex: 1; min-width: 180px; }
+.api-controls select { padding: 10px; border: 1px solid var(--line, #ccc); background: transparent; border-radius: 0; font: inherit; }
+.api-check { font-size: 12px; padding-bottom: 10px; }
+.api-search-result { display: flex; flex-direction: column; gap: 7px; padding: 20px 0; border-bottom: 1px solid var(--line, #ccc); }
+.api-search-result code { overflow-wrap: anywhere; font-size: 12px; }
+.api-search-result span, .api-search-result small { color: var(--muted); font-size: 11px; }
+@media (max-width: 600px) {
+  .api-entry > summary { grid-template-columns: 1fr auto; gap: 6px; }
+  .api-entry > summary code { grid-column: 1 / -1; grid-row: 2; }
+}

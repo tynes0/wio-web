@@ -49,11 +49,12 @@ function cells(line) {
     .map((cell) => cell.trim().replace(/\\\|/g, '|'))
 }
 
-export function renderMarkdown(markdown, { resolveLink } = {}) {
+export function renderMarkdown(markdown, { resolveLink, headingIds } = {}) {
   if (!markdown) return '<p>No content was attached to this document.</p>'
   const lines = markdown.replace(/\r\n/g, '\n').split('\n')
   const html = []
   const headings = new Map()
+  let headingIndex = 0
   let paragraph = []
   let list = null
   const flush = () => {
@@ -97,7 +98,7 @@ export function renderMarkdown(markdown, { resolveLink } = {}) {
     if (heading) {
       flush()
       closeList()
-      const slug = headingId(heading[2])
+      const slug = headingIds?.[headingIndex++] || headingId(heading[2])
       const count = headings.get(slug) ?? 0
       headings.set(slug, count + 1)
       const id = `${slug}${count ? `-${count}` : ''}`
