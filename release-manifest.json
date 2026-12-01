@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "wio-web",
-  "version": "0.20.11",
-  "documentedWio": "0.20.11",
+  "version": "0.20.12",
+  "documentedWio": "0.20.12",
   "channel": "stable"
 }
