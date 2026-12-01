@@ -9,7 +9,7 @@ export const latestReleaseUrl = `${repoUrl}/releases/latest`
 // Download/std baseline and reference target are deliberately independent.
 export const documentedWioVersion = reference.implementationBaseline
 export const referenceTargetVersion = reference.target
-export const documentationRef = '1da0899fc0be9c55925fef18ed375d1bbf584046'
+export const documentationRef = 'a8cfa546f8721acefdf3928de1271765cda0b282'
 export const docsCatalog = reference.documents
 export const categoryOrder = [
   'Start',
