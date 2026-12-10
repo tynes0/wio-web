@@ -19,6 +19,11 @@ Production origin defaults to `https://wio-web.vercel.app`; set
 tag. Public deployment should use the committed immutable documentation pin
 and matching published std baseline.
 
+PR CI checks out the immutable documentation commit with only docs/std source
+and uses the same local-source mode. This qualifies a coordinated release before
+its public core tag exists, without silently reusing older std data. The bundled
+API baseline and source digests still have to match.
+
 Vercel's firewall configuration was read during this patch: no project-level
 active/draft custom configuration was present. No security rule, deployment
 protection, DDoS protection or challenge bypass was disabled. If future traffic
