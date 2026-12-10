@@ -11,7 +11,8 @@ documentation entry point before React loads. `robots.txt` references the
 generated `sitemap.xml`; `llms.txt` links to both HTML and raw Markdown plus
 machine-readable std declarations. This makes the reference readable without
 a browser runtime, but does not guarantee search ranking, immediate indexing
-or model training. Google does not use `llms.txt` as an indexing directive.
+or model training. Google does not use `llms.txt` as an indexing directive;
+see [Google's AI optimization guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 Production origin defaults to `https://wio-web.vercel.app`; set
 `WIO_SITE_ORIGIN` when deliberately changing the canonical public domain.
