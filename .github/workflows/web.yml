@@ -15,4 +15,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Read immutable documentation source pin
+        id: reference
+        run: |
+          node --input-type=module -e 'import {documentationRef} from "./src/docsCatalog.js"; if (!/^[a-f0-9]{40}$/.test(documentationRef)) throw new Error("Expected immutable reference SHA"); console.log("ref=" + documentationRef)' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: tynes0/wio
+          ref: ${{ steps.reference.outputs.ref }}
+          path: .reference-source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/
+            std/
+            release-manifest.json
       - run: npm run build
+        env:
+          WIO_DOCS_ROOT: ${{ github.workspace }}/.reference-source

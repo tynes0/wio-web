@@ -1,7 +1,7 @@
 {
   "name": "wio-installer",
   "private": true,
-  "version": "0.20.27",
+  "version": "0.20.28",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,6 +10,7 @@
     "prebuild": "npm run sync-content",
     "test:examples": "node scripts/check-examples.mjs",
     "build": "npm run check && vite build",
+    "postbuild": "node scripts/build-crawlable.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,4 +1,4 @@
-import { mkdir, writeFile, readFile, rm } from 'node:fs/promises'
+import { mkdir, writeFile, readFile, rm, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -50,11 +50,15 @@ await save(
   'https://api.github.com/repos/tynes0/wio/releases?per_page=100',
   path.join(root, 'releases.json'),
 )
-const response = await fetch(
+const response = sourceRoot ? null : await fetch(
   `https://api.github.com/repos/tynes0/wio/contents/std?ref=v${documentedWioVersion}`,
 )
-if (!response.ok) throw new Error(`Cannot read std inventory: ${response.status}`)
-const modules = (await response.json()).filter(
+if (response && !response.ok) throw new Error(`Cannot read std inventory: ${response.status}`)
+const inventory = sourceRoot
+  ? (await readdir(path.join(sourceRoot, 'std'), { withFileTypes: true }))
+    .map((entry) => ({ name: entry.name, type: entry.isFile() ? 'file' : 'directory' }))
+  : await response.json()
+const modules = inventory.filter(
   (file) => file.type === 'file' && file.name.endsWith('.wio'),
 )
 const stdQueue = [...modules]
@@ -62,7 +66,10 @@ await Promise.all(
   Array.from({ length: 6 }, async () => {
     while (stdQueue.length) {
       const file = stdQueue.shift()
-      await save(file.download_url, path.join(root, 'std', file.name))
+      const destination = path.join(root, 'std', file.name)
+      await mkdir(path.dirname(destination), { recursive: true })
+      if (sourceRoot) await writeFile(destination, await readFile(path.join(sourceRoot, 'std', file.name)))
+      else await save(file.download_url, destination)
     }
   }),
 )
