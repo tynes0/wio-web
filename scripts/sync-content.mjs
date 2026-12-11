@@ -2,6 +2,7 @@ import { mkdir, writeFile, readFile, rm, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
+import { githubRequestOptions } from './github-request.mjs'
 import { docsCatalog, documentedWioVersion, documentationRef } from '../src/docsCatalog.js'
 
 const root = fileURLToPath(new URL('../public/content/', import.meta.url))
@@ -9,7 +10,7 @@ const sourceRoot = process.env.WIO_DOCS_ROOT
 async function save(url, destination) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(30000) })
+      const response = await fetch(url, githubRequestOptions(url))
       if (!response.ok) throw new Error(`${response.status}: ${url}`)
       await mkdir(path.dirname(destination), { recursive: true })
       await writeFile(destination, await response.text())
@@ -52,6 +53,7 @@ await save(
 )
 const response = sourceRoot ? null : await fetch(
   `https://api.github.com/repos/tynes0/wio/contents/std?ref=v${documentedWioVersion}`,
+  githubRequestOptions('https://api.github.com'),
 )
 if (response && !response.ok) throw new Error(`Cannot read std inventory: ${response.status}`)
 const inventory = sourceRoot
