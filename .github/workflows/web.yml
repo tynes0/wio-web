@@ -32,3 +32,4 @@ jobs:
       - run: npm run build
         env:
           WIO_DOCS_ROOT: ${{ github.workspace }}/.reference-source
+          GITHUB_TOKEN: ${{ github.token }}
