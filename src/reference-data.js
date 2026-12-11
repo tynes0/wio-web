@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.20.30',
+  implementationBaseline: '0.20.31',
   documents: [
     {
       id: 'documentation-map',
@@ -289,6 +289,7 @@ export default {
         'native-callbacks',
         'errors-and-async',
         'entry-and-return-coverage',
+        'bound-object-methods',
         'defaults-and-guards',
       ],
     },
@@ -593,6 +594,29 @@ export default {
       ],
     },
     {
+      id: 'source-packages',
+      slug: 'source-packages',
+      category: 'Integration',
+      title: 'Local source packages',
+      titleTr: 'Yerel kaynak paketleri',
+      description:
+        'Direct editable local packages are supported in **0.20.31**. A package has a manifest identity, version, source root and facade. A source module is a file inside it; a realm names declarations. Loading a package does not create a realm or initialize a window, renderer or audio runtime.',
+      descriptionTr:
+        'Doğrudan ve düzenlenebilir yerel paketler **0.20.31** ile desteklenir. Paketin manifest kimliği, sürümü, kaynak kökü ve giriş facade dosyası vardır. Kaynak modülü bunun içindeki bir dosyadır; realm ise bildirimleri adlandırır. Paketi yüklemek kendiliğinden realm oluşturmaz veya pencere, renderer, ses başlatmaz.',
+      sourcePath: 'docs/en/source-packages.md',
+      localizedPaths: {
+        en: 'docs/en/source-packages.md',
+        tr: 'docs/tr/source-packages.md',
+      },
+      headings: [
+        'local-source-packages',
+        'package-manifest',
+        'consumer-manifest',
+        'author-side-imports',
+        'supported-boundary',
+      ],
+    },
+    {
       id: 'attributes',
       slug: 'attributes',
       category: 'Language',
@@ -685,6 +709,7 @@ export default {
       headings: [
         'async-and-coroutines',
         'start-suspend-and-complete',
+        'task-member-operations',
         'structured-ownership',
         'main-thread-and-cancellation',
         'durations-and-standardization',
@@ -782,7 +807,8 @@ export default {
       },
       headings: [
         'native-and-vm-backends',
-        'selection',
+        'compiler-stage-boundaries',
+        'backend-selection',
         'why-a-vm-build-can-still-invoke-c',
         'execution-policy',
         'performance-and-parity',
@@ -903,6 +929,7 @@ export default {
       headings: [
         'host-modules-sessions-and-tasks',
         'select-the-correct-api',
+        'native-shared-library-global-initialization',
         'run-a-complete-shared-and-static-session-host',
         'drive-lifecycle-explicitly',
         'host-async-work-without-blocking-the-main-pump',
@@ -1030,6 +1057,7 @@ export default {
         'editors-and-debugging',
         'vs-code',
         'rider-clion-and-visual-studio',
+        'reusable-frontend-foundation',
         'shared-language-service',
         'debugging',
         'formatter-and-diagnostics',
