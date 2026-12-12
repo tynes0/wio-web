@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.20.32',
+  implementationBaseline: '0.20.33',
   documents: [
     {
       id: 'documentation-map',
@@ -600,9 +600,9 @@ export default {
       title: 'Local source packages',
       titleTr: 'Yerel kaynak paketleri',
       description:
-        'Direct editable local packages are supported in **0.20.31**. A package has a manifest identity, version, source root and facade. A source module is a file inside it; a realm names declarations. Loading a package does not create a realm or initialize a window, renderer or audio runtime.',
+        'Editable local packages support direct and transitive dependencies, canonical diamond deduplication, exact version requirements and owner-scoped public APIs. A package has a manifest identity, version, source root and facade. Loading it does not create a realm or initialize a native runtime.',
       descriptionTr:
-        'Doğrudan ve düzenlenebilir yerel paketler **0.20.31** ile desteklenir. Paketin manifest kimliği, sürümü, kaynak kökü ve giriş facade dosyası vardır. Kaynak modülü bunun içindeki bir dosyadır; realm ise bildirimleri adlandırır. Paketi yüklemek kendiliğinden realm oluşturmaz veya pencere, renderer, ses başlatmaz.',
+        'Düzenlenebilir yerel paketler doğrudan/transitif bağımlılıkları, kanonik diamond tekilleştirmesini, tam sürüm koşullarını ve sahip bazlı public API erişimini destekler. Paketin manifest kimliği, sürümü, kaynak kökü ve facade dosyası vardır. Yüklemek kendiliğinden realm veya native runtime başlatmaz.',
       sourcePath: 'docs/en/source-packages.md',
       localizedPaths: {
         en: 'docs/en/source-packages.md',
@@ -613,6 +613,8 @@ export default {
         'package-manifest',
         'consumer-manifest',
         'author-side-imports',
+        'public-submodules-and-internal-symbols',
+        'transitive-graphs',
         'supported-boundary',
       ],
     },
