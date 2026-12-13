@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.20.33',
+  implementationBaseline: '0.20.34',
   documents: [
     {
       id: 'documentation-map',
@@ -600,9 +600,9 @@ export default {
       title: 'Local source packages',
       titleTr: 'Yerel kaynak paketleri',
       description:
-        'Editable local packages support direct and transitive dependencies, canonical diamond deduplication, exact version requirements and owner-scoped public APIs. A package has a manifest identity, version, source root and facade. Loading it does not create a realm or initialize a native runtime.',
+        'Editable local packages support transitive graphs, canonical diamonds, exact versions, owner-scoped public APIs and package-owned native inputs. Native requirements and cache composition preserve the selected consumer configuration and one shared producer. Imports never initialize native runtimes.',
       descriptionTr:
-        'Düzenlenebilir yerel paketler doğrudan/transitif bağımlılıkları, kanonik diamond tekilleştirmesini, tam sürüm koşullarını ve sahip bazlı public API erişimini destekler. Paketin manifest kimliği, sürümü, kaynak kökü ve facade dosyası vardır. Yüklemek kendiliğinden realm veya native runtime başlatmaz.',
+        'Düzenlenebilir yerel paketler transitif graph, kanonik diamond, tam sürüm, sahip bazlı public API ve pakete ait native girdileri destekler. Native koşullar/cache bileşimi, tüketicinin seçili yapılandırmasını ve tek ortak üreticiyi korur. Import kendiliğinden native runtime başlatmaz.',
       sourcePath: 'docs/en/source-packages.md',
       localizedPaths: {
         en: 'docs/en/source-packages.md',
@@ -615,6 +615,7 @@ export default {
         'author-side-imports',
         'public-submodules-and-internal-symbols',
         'transitive-graphs',
+        'native-inputs',
         'supported-boundary',
       ],
     },
