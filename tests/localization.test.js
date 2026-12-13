@@ -26,12 +26,12 @@ test('reviewed Turkish text preserves React boundary whitespace', () => {
   assert.equal(translateText('  Search\n', 'tr', turkish), '  Ara\n')
   assert.equal(translateText('Copy code', 'en', turkish), 'Copy code')
   assert.equal(translateText('Copy main.wio', 'tr', turkish), 'main.wio kopyala')
-  assert.equal(translateText('std::Result<T>', 'tr', turkish), 'std::Result<T>')
+  assert.equal(translateText('Std::Result<T>', 'tr', turkish), 'Std::Result<T>')
 })
 
 test('v1 reference does not relabel current downloads or std as v1', () => {
   assert.equal(referenceTargetVersion, '1.0')
-  assert.equal(documentedWioVersion, '0.20.35')
+  assert.equal(documentedWioVersion, '0.21.0')
 })
 
 test('public documents are pinned independently of current std release data', () => {
@@ -50,7 +50,7 @@ test('development and technical code identities are not silently translated away
   const marker =
     '* Development is ongoing. Marked features may be unavailable or only partially implemented.'
   assert.ok(translateText(marker, 'tr', turkish).startsWith('*'))
-  assert.equal(translateText('std::Result<T>', 'tr', turkish), 'std::Result<T>')
+  assert.equal(translateText('Std::Result<T>', 'tr', turkish), 'Std::Result<T>')
   assert.equal(translateText('main.wio', 'tr', turkish), 'main.wio')
 })
 

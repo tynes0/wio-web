@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Localize } from './Locale.jsx'
 import { useLocale } from './LocaleContext.js'
 import { documentedWioVersion, documentationRef, repoUrl } from './docsCatalog.js'
-import { stdModules } from './stdCatalog.js'
+import { stdModules, resolveStdModule } from './stdCatalog.js'
 import { Arrow, Code, NotFound, PageIntro } from './components.jsx'
 import { Select } from './Select.jsx'
 import { buildApiTree, countMembers, filterApiTree, searchApiGroups } from './std-model.js'
@@ -216,7 +216,7 @@ export function Std({ id = '', anchor = '' }) {
   const kind = filter.id === id ? filter.kind : 'all'
   const [includePrivate, setIncludePrivate] = useState(true)
   const [limit, setLimit] = useState(80)
-  const selected = stdModules.find((module) => module.name === id)
+  const selected = resolveStdModule(id)
   const index = useReference('std-api/index.json')
   const reference = useReference(selected ? `std-api/${selected.name}.json` : null)
   const metadata = useMemo(() => index.data?.modules || [], [index.data])
