@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.21.0',
+  implementationBaseline: '0.21.1',
   documents: [
     {
       id: 'documentation-map',
