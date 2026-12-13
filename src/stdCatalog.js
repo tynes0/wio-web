@@ -29,6 +29,12 @@ export function resolveStdModule(id) {
   return stdModules.find((module) => module.name === id || module.slug === id)
 }
 
+export function stdImport(id) {
+  const module = resolveStdModule(id)
+  if (!module) throw new RangeError(`Unknown Std module: ${id}`)
+  return `use Std::${module.name};`
+}
+
 export function declarationIndex(source) {
   const lines = source
     .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))

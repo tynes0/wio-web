@@ -13,7 +13,7 @@ import { readRoute } from '../src/routing.js'
 import { renderMarkdown } from '../src/markdown.js'
 import { resolveDocumentationLink, docsCatalog } from '../src/docsCatalog.js'
 import { examples, project } from '../src/examples.js'
-import { declarationIndex, resolveStdModule, stdModules } from '../src/stdCatalog.js'
+import { declarationIndex, resolveStdModule, stdImport, stdModules } from '../src/stdCatalog.js'
 
 test('Std catalog uses canonical source names and retains website-only legacy slugs', () => {
   assert.equal(stdModules.length, 60)
@@ -25,6 +25,9 @@ test('Std catalog uses canonical source names and retains website-only legacy sl
   assert.equal(resolveStdModule('bigint').name, 'BigInt')
   assert.equal(resolveStdModule('semver').name, 'SemVer')
   assert.equal(resolveStdModule('missing'), undefined)
+  assert.equal(stdImport('fs'), 'use Std::FileSystem;')
+  assert.equal(stdImport('Console'), 'use Std::Console;')
+  assert.throws(() => stdImport('missing'), RangeError)
 })
 import handler from '../api/releases.js'
 

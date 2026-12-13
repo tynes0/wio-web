@@ -69,6 +69,7 @@ const technical = new Set([
   'macOS',
   'pulse',
   'std::',
+  'Std::',
   'wio',
   'wio project run --backend native',
   'wio project run --backend vm',
