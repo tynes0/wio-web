@@ -16,8 +16,24 @@ const groups = [
   ['Time & concurrency', 'time async concurrency event net'],
 ]
 export const stdModules = groups.flatMap(([category, names]) =>
-  names.split(' ').map((name) => ({ name, category })),
+  names.split(' ').map((slug) => ({
+    name: { fs: 'FileSystem', bigint: 'BigInt', semver: 'SemVer' }[slug] ||
+      slug[0].toUpperCase() + slug.slice(1),
+    slug,
+    category,
+  })),
 )
+
+// Website URLs may retain historical slugs; Wio imports themselves are strict.
+export function resolveStdModule(id) {
+  return stdModules.find((module) => module.name === id || module.slug === id)
+}
+
+export function stdImport(id) {
+  const module = resolveStdModule(id)
+  if (!module) throw new RangeError(`Unknown Std module: ${id}`)
+  return `use Std::${module.name};`
+}
 
 export function declarationIndex(source) {
   const lines = source

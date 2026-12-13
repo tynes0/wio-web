@@ -1,7 +1,7 @@
 // Generated from Wio docs/reference/catalog.json.
 export default {
   target: '1.0',
-  implementationBaseline: '0.20.35',
+  implementationBaseline: '0.21.0',
   documents: [
     {
       id: 'documentation-map',
@@ -509,9 +509,9 @@ export default {
       title: 'Results and failure',
       titleTr: 'Result ve hata yönetimi',
       description:
-        '`std::Result<T>` carries either a successful T or a `ResultError`. Ordinary calls preserve that Result so the caller can choose recovery. `Option<T>` carries presence/absence without that error contract; it remains an explicitly chosen utility rather than the v1 standard failure model.',
+        '`Std::Result<T>` carries either a successful T or a `ResultError`. Ordinary calls preserve that Result so the caller can choose recovery. `Option<T>` carries presence/absence without that error contract; it remains an explicitly chosen utility rather than the v1 standard failure model.',
       descriptionTr:
-        "`std::Result<T>`, başarılı T veya `ResultError` taşır. Normal çağrı Result'ı korur; kurtarma yöntemini çağıran seçer. `Option<T>` hata sözleşmesi olmadan var/yok durumu taşır. V1 standart hata modeli değil, açıkça seçilen yardımcı türdür.",
+        "`Std::Result<T>`, başarılı T veya `ResultError` taşır. Normal çağrı Result'ı korur; kurtarma yöntemini çağıran seçer. `Option<T>` hata sözleşmesi olmadan var/yok durumu taşır. V1 standart hata modeli değil, açıkça seçilen yardımcı türdür.",
       sourcePath: 'docs/en/errors.md',
       localizedPaths: {
         en: 'docs/en/errors.md',

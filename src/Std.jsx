@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Localize } from './Locale.jsx'
 import { useLocale } from './LocaleContext.js'
 import { documentedWioVersion, documentationRef, repoUrl } from './docsCatalog.js'
-import { stdModules } from './stdCatalog.js'
+import { stdModules, resolveStdModule, stdImport } from './stdCatalog.js'
 import { Arrow, Code, NotFound, PageIntro } from './components.jsx'
 import { Select } from './Select.jsx'
 import { buildApiTree, countMembers, filterApiTree, searchApiGroups } from './std-model.js'
@@ -216,7 +216,7 @@ export function Std({ id = '', anchor = '' }) {
   const kind = filter.id === id ? filter.kind : 'all'
   const [includePrivate, setIncludePrivate] = useState(true)
   const [limit, setLimit] = useState(80)
-  const selected = stdModules.find((module) => module.name === id)
+  const selected = resolveStdModule(id)
   const index = useReference('std-api/index.json')
   const reference = useReference(selected ? `std-api/${selected.name}.json` : null)
   const metadata = useMemo(() => index.data?.modules || [], [index.data])
@@ -291,7 +291,7 @@ export function Std({ id = '', anchor = '' }) {
                         aria-current={id === item.name ? 'page' : undefined}
                         href={`#std/${item.name}`}
                       >
-                        std::{item.name}
+                        Std::{item.name}
                         <Arrow />
                       </a>
                     ))}
@@ -305,7 +305,7 @@ export function Std({ id = '', anchor = '' }) {
                   <p className="fine">
                     <a href="#std">Standard library</a> / {selected.name} / {documentedWioVersion}
                   </p>
-                  <h1>std::{selected.name}</h1>
+                  <h1>Std::{selected.name}</h1>
                   {reference.status === 'loading' && <p role="status">Loading API reference…</p>}
                   {reference.status === 'error' && (
                     <div className="notice" role="alert">
@@ -317,7 +317,7 @@ export function Std({ id = '', anchor = '' }) {
                     <>
                       <p>{module.overview[locale]}</p>
                       <p className="notice">{module.notes[locale]}</p>
-                      <Code code={`use std::${selected.name};`} title="Import" />
+                      <Code code={stdImport(selected.name)} title="Import" />
                       <p className="fine">
                         The import path and declaration realm can differ. Use the qualified owner
                         shown on each entry.
@@ -459,7 +459,7 @@ export function Std({ id = '', anchor = '' }) {
                       {metadata.map((item) => (
                         <a className="recipe-tile" href={`#std/${item.name}`} key={item.name}>
                           <span className="eyebrow">
-                            std::{item.name} / {item.count}
+                            Std::{item.name} / {item.count}
                           </span>
                           <p>{item.overview[locale]}</p>
                           <Arrow />

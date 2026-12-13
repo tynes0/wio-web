@@ -310,7 +310,7 @@ export function Search({ close }) {
       href: `#docs/${doc.id}`,
     })),
     ...stdModules.map((module) => ({
-      title: `std::${module.name}`,
+      title: `Std::${module.name}`,
       description: t(module.category),
       href: `#std/${module.name}`,
       category: 'Standard library',

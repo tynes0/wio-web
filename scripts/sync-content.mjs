@@ -52,7 +52,7 @@ await save(
   path.join(root, 'releases.json'),
 )
 const response = sourceRoot ? null : await fetch(
-  `https://api.github.com/repos/tynes0/wio/contents/std?ref=v${documentedWioVersion}`,
+  `https://api.github.com/repos/tynes0/wio/contents/std?ref=${documentationRef}`,
   githubRequestOptions('https://api.github.com'),
 )
 if (response && !response.ok) throw new Error(`Cannot read std inventory: ${response.status}`)

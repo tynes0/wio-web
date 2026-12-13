@@ -537,8 +537,8 @@ export const turkish = {
   'source, including current Option/Try compatibility APIs. Module paths and declaration realms can differ; check the qualified owner below.':
     'kaynağı; bugünkü Option/Try uyumluluk API dahil. Modül yolu ve realm farklı olabilir; aşağıdaki tam sahibine bakın.',
   'starts here.': 'burada başlıyor.',
-  'std::buffer declares ByteBuffer in the std::heap realm. WriteU16LE writes two bytes in little-endian order.':
-    'std::buffer ByteBuffer türünü std::heap altında bildirir. WriteU16LE little-endian sırada iki byte yazar.',
+  'Std::Buffer exposes Std::ByteBuffer. WriteU16LE writes two bytes in little-endian order.':
+    'Std::Buffer, Std::ByteBuffer türünü sunar. WriteU16LE little-endian sırada iki byte yazar.',
   'string indexing and Count are byte-oriented. Use text when the operation must understand Unicode.':
     'string indisleme ve Count byte odaklıdır. Unicode bilen işlem için text kullanın.',
   'to first program.': 'ilk programa.',
